@@ -330,6 +330,42 @@
       syncCarousel();
     });
 
+    let startX = 0;
+    let currentX = 0;
+    let isDragging = false;
+    
+    carouselTrack.addEventListener('touchstart', (e) => {
+      startX = e.touches[0].clientX;
+      currentX = startX;
+      isDragging = true;
+      carouselTrack.style.transition = 'none';
+    }, {passive: true});
+
+    carouselTrack.addEventListener('touchmove', (e) => {
+      if (!isDragging) return;
+      currentX = e.touches[0].clientX;
+      const diff = currentX - startX;
+      const step = slideStep();
+      const currentTranslate = -(index * step);
+      carouselTrack.style.transform = `translate3d(${currentTranslate + diff}px, 0, 0)`;
+    }, {passive: true});
+
+    carouselTrack.addEventListener('touchend', () => {
+      if (!isDragging) return;
+      isDragging = false;
+      carouselTrack.style.transition = ''; 
+      const diff = currentX - startX;
+      if (Math.abs(diff) > 40) { 
+        if (diff > 0) {
+          index = Math.max(0, index - 1);
+        } else {
+          index = Math.min(maxIndex(), index + 1);
+        }
+      }
+      syncCarousel();
+    });
+
+
     window.addEventListener(
       "resize",
       () => {
@@ -356,7 +392,7 @@
       nav_contact: "Contact",
       hero_eyebrow: "Hey, I&rsquo;m Marcelo Andrade",
       hero_dev: "Developer",
-      hero_back: "Back End",
+      hero_back: "Back-end",
       hero_view: "View work",
       hero_contact: "Contact",
       hero_scroll: "Scroll",
@@ -382,7 +418,7 @@
       nav_contact: "Contato",
       hero_eyebrow: "Olá, sou o Marcelo Andrade",
       hero_dev: "Desenvolvedor",
-      hero_back: "Back End",
+      hero_back: "Back-end",
       hero_view: "Ver projetos",
       hero_contact: "Contato",
       hero_scroll: "Rolar",

@@ -139,10 +139,10 @@ html[data-theme="light"] {
   --mobile-nav-bg: rgba(244, 248, 252, 0.97);
   --grid-line: rgba(37, 99, 235, 0.08);
   --ambient-blend: multiply;
-  --orb-1: rgba(96, 165, 250, 0.22);
-  --orb-2: rgba(99, 102, 241, 0.12);
-  --orb-3: rgba(56, 189, 248, 0.12);
-  --watermark: rgba(37, 99, 235, 0.06);
+  --orb-1: rgba(37, 99, 235, 0.15);
+  --orb-2: rgba(99, 102, 241, 0.15);
+  --orb-3: rgba(56, 189, 248, 0.2);
+  --watermark: rgba(15, 23, 42, 0.04);
   --btn-solid-outline: rgba(255, 255, 255, 0.65);
   --btn-solid-shadow: rgba(37, 99, 235, 0.24);
   --btn-fill: #60a5fa;
@@ -152,8 +152,8 @@ html[data-theme="light"] {
   --project-hover-shadow: rgba(15, 23, 42, 0.15);
   --project-thumb-overlay: rgba(255, 255, 255, 0.22);
   --project-shine: rgba(255, 255, 255, 0.18);
-  --stack-surface-end: #eef4fb;
-  --stack-icon: rgba(37, 99, 235, 0.34);
+  --stack-surface-end: #e2e8f0;
+  --stack-icon: rgba(15, 23, 42, 0.65);
   --contact-border: rgba(37, 99, 235, 0.18);
   --contact-aurora-1: rgba(96, 165, 250, 0.24);
   --contact-aurora-2: rgba(37, 99, 235, 0.18);
@@ -442,8 +442,17 @@ html[data-theme="light"] .theme-toggle__icon--moon {
 }
 
 @media (max-width: 820px) {
-  .lang-switcher {
+  .logo__name-part {
     display: none;
+  }
+  .logo {
+    font-size: 0.95rem;
+  }
+  .header-actions {
+    gap: 0.6rem;
+  }
+  .lang-switcher {
+    font-size: 0.65rem;
   }
   .theme-toggle {
     padding-inline: 0.7rem;
@@ -497,6 +506,8 @@ html[data-theme="light"] .theme-toggle__icon--moon {
 .mobile-nav a:hover {
   color: var(--blue);
 }
+
+
 
 /* ——— Hero ——— */
 .hero {
@@ -660,7 +671,7 @@ html[data-theme="light"] .theme-toggle__icon--moon {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(2.35rem, 7.5vw, 4.35rem);
+  font-size: clamp(2rem, 8vw, 4.35rem);
   line-height: 1.02;
   letter-spacing: -0.035em;
   perspective: 1200px;
@@ -722,6 +733,20 @@ html[data-theme="light"] .theme-toggle__icon--moon {
   }
 }
 
+.cursor {
+  display: inline-block;
+  margin-left: 4px;
+  color: var(--blue);
+  animation: blink 1s steps(1) infinite;
+  vertical-align: baseline;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
 .anim-blur-in {
   /* GSAP will control this now */
   opacity: 0;
@@ -740,6 +765,17 @@ html[data-theme="light"] .theme-toggle__icon--moon {
   flex-wrap: wrap;
   gap: 0.85rem;
   margin-top: 2.5rem;
+}
+
+@media (max-width: 480px) {
+  .hero__cta {
+    flex-direction: column;
+    width: 100%;
+  }
+  .hero__cta .btn {
+    width: 100%;
+    min-height: 48px;
+  }
 }
 
 .btn {
@@ -996,14 +1032,15 @@ html[data-theme="light"] .theme-toggle__icon--moon {
 }
 
 .carousel__slide {
-  flex: 0 0 calc(100% - 0px);
+  flex: 0 0 85%;
   min-width: 0;
-  max-width: 100%;
+  max-width: 85%;
 }
 
 @media (min-width: 600px) {
   .carousel__slide {
     flex: 0 0 calc(50% - 0.625rem);
+    max-width: none;
   }
 }
 
@@ -1190,6 +1227,15 @@ html[data-theme="light"] .theme-toggle__icon--moon {
 @media (max-width: 720px) {
   .about__layout:not(.about__layout--center) {
     grid-template-columns: 1fr;
+    gap: 4rem; /* Increased gap to prevent the spinning ring from overlapping text */
+    justify-items: center;
+  }
+  .about__visual {
+    margin-top: 3rem; /* Push down to avoid overlapping the "About" title */
+    margin-bottom: 2rem; /* Extra space for the rotating ring */
+  }
+  .about__copy {
+    text-align: center;
   }
 }
 
@@ -1326,6 +1372,14 @@ html[data-theme="light"] .theme-toggle__icon--moon {
   display: grid;
   place-items: center;
   transition: transform var(--dur-fast) var(--ease-spring);
+}
+
+@media (max-width: 600px) {
+  .stack-logos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
 }
 
 .stack-logos li:hover {
