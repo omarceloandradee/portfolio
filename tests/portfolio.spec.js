@@ -280,13 +280,15 @@ test("has no horizontal page overflow at desktop, tablet, and mobile widths with
   }
 });
 
-test("integration diagrams stay inside their cards at responsive widths in both languages and themes", async ({
+test("project grids and integration diagrams fit their breakpoints in both languages and themes", async ({
   page,
 }) => {
   await page.goto("/#projects");
   const grid = page.locator(".integration-cases__grid");
+  const projectGrids = page.locator(".section--projects .project-grid");
   const widths = [
-    320, 360, 375, 390, 414, 430, 480, 600, 768, 1024, 1440, 1920,
+    320, 360, 375, 390, 393, 400, 412, 430, 440, 480, 600, 760, 761, 768, 1024,
+    1280, 1440, 1920,
   ];
 
   for (const language of ["en", "pt"]) {
@@ -299,6 +301,52 @@ test("integration diagrams stay inside their cards at responsive widths in both 
 
       for (const width of widths) {
         await page.setViewportSize({ width, height: 900 });
+        const gridResults = await projectGrids.evaluateAll((elements) =>
+          elements.map((element) => {
+            const type = element.classList.contains("integration-cases__grid")
+              ? "integrations"
+              : element.classList.contains("professional-projects__grid")
+                ? "professional"
+                : "personal";
+            const gridWidth = element.getBoundingClientRect().width;
+            const cards = [...element.querySelectorAll(":scope > .project")];
+            const rects = cards.map((card) => card.getBoundingClientRect());
+            const overflowing = cards.flatMap((card, cardIndex) => {
+              const cardBounds = card.getBoundingClientRect();
+              return [...card.querySelectorAll("*")]
+                .map((child) => ({
+                  child,
+                  rect: child.getBoundingClientRect(),
+                }))
+                .filter(({ rect }) => rect.width > 0 && rect.height > 0)
+                .filter(
+                  ({ rect }) =>
+                    rect.left < cardBounds.left - 1 ||
+                    rect.right > cardBounds.right + 1 ||
+                    rect.top < cardBounds.top - 1 ||
+                    rect.bottom > cardBounds.bottom + 1,
+                )
+                .map(
+                  ({ child, rect }) =>
+                    `${cardIndex}:${child.tagName.toLowerCase()}.${String(child.className).replaceAll(" ", ".")}`,
+                );
+            });
+            const mediaAspectRatios = cards.map((card) => {
+              const media = card.querySelector(".project__media");
+              const rect = media.getBoundingClientRect();
+              return Math.abs(rect.width / rect.height - 16 / 9);
+            });
+            return {
+              type,
+              columns: new Set(rects.map((rect) => Math.round(rect.left))).size,
+              overflowing,
+              mediaAspectRatios,
+              widthDifferences: rects.map((rect) =>
+                Math.abs(rect.width - gridWidth),
+              ),
+            };
+          }),
+        );
         const result = await grid.evaluate((element) => {
           const cards = [...element.querySelectorAll(":scope > .project")];
           const diagramResults = cards.map((card, cardIndex) => {
@@ -361,32 +409,44 @@ test("integration diagrams stay inside their cards at responsive widths in both 
               overflowing,
             };
           });
-          const cardRects = cards.map((card) => card.getBoundingClientRect());
-          const columnCount = new Set(
-            cardRects.map((rect) => Math.round(rect.left)),
-          ).size;
-
-          return { diagramResults, columnCount };
+          return { diagramResults };
         });
 
-        const expectedColumns = width <= 760 ? 1 : width < 1200 ? 2 : 3;
-        expect(
-          result.columnCount,
-          `${language}/${theme} at ${width}px should render ${expectedColumns} integration column(s)`,
-        ).toBe(expectedColumns);
-        if (width <= 760) {
-          const widths = await grid.evaluate((element) => {
-            const gridWidth = element.getBoundingClientRect().width;
-            return [...element.querySelectorAll(":scope > .project")].map(
-              (card) =>
-                Math.abs(card.getBoundingClientRect().width - gridWidth),
-            );
-          });
+        for (const gridResult of gridResults) {
+          const expectedColumns =
+            width <= 760
+              ? 1
+              : gridResult.type === "integrations"
+                ? width < 1200
+                  ? 2
+                  : 3
+                : width <= 900
+                  ? 2
+                  : 3;
           expect(
-            widths.every((difference) => difference <= 1),
-            `${language}/${theme} at ${width}px should use the full available mobile width`,
-          ).toBe(true);
+            gridResult.columns,
+            `${gridResult.type} at ${language}/${theme}, ${width}px should render ${expectedColumns} column(s)`,
+          ).toBe(expectedColumns);
+          if (width <= 760) {
+            expect(
+              gridResult.widthDifferences.every(
+                (difference) => difference <= 1,
+              ),
+              `${gridResult.type} at ${language}/${theme}, ${width}px should use the full available mobile width`,
+            ).toBe(true);
+          }
         }
+        expect(
+          gridResults.flatMap((gridResult) => gridResult.overflowing),
+          `${language}/${theme} at ${width}px has project content outside its card`,
+        ).toEqual([]);
+        const aspectRatios = gridResults.flatMap(
+          (gridResult) => gridResult.mediaAspectRatios,
+        );
+        expect(
+          aspectRatios.every((difference) => difference < 0.02),
+          `${language}/${theme} at ${width}px changed a project cover from 16:9: ${aspectRatios}`,
+        ).toBe(true);
         expect(
           result.diagramResults.filter(
             (diagram) =>
