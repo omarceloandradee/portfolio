@@ -179,8 +179,7 @@
       project_demo: "Demonstração",
       project_telegram: "Abrir no Telegram",
       professional_projects: "Projetos profissionais",
-      professional_projects_context:
-        "Sites que desenvolvi no meu trabalho.",
+      professional_projects_context: "Sites que desenvolvi no meu trabalho.",
       visit_website: "Visitar site",
       integration_cases_title: "Integra\u00e7\u00f5es e automa\u00e7\u00f5es",
       integration_cases_intro:
