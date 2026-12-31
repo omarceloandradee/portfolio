@@ -132,6 +132,8 @@
         "In my personal projects, I also explore application architecture, security, automated testing, version control, and software deployment.",
       about_p4:
         "I am especially interested in software engineering, artificial intelligence, and automation, and in building solutions that connect technology with real business needs.",
+      about_p5:
+        "I am a self-directed learner who values continuous learning. I expand my knowledge through technical documentation, independent study, and hands-on projects. I use AI-assisted tools to support research and development, with an emphasis on software quality and solution validation.",
       sec_stack: "Technologies",
       stack_aria_label: "Technologies",
       stack_java_label: "Java",
@@ -273,6 +275,8 @@
         "Nos meus projetos autorais, também exploro arquitetura de aplicações, segurança, testes automatizados, versionamento e implantação de software.",
       about_p4:
         "Tenho interesse especial em engenharia de software, inteligência artificial e automação, buscando desenvolver soluções que conectem tecnologia às necessidades reais dos negócios.",
+      about_p5:
+        "Tenho um perfil autodidata e valorizo o aprendizado contínuo. Busco ampliar meus conhecimentos por meio de documentação técnica, estudos e projetos práticos. Utilizo ferramentas de inteligência artificial como apoio à pesquisa e ao desenvolvimento, com atenção à qualidade e à validação das soluções implementadas.",
       sec_stack: "Tecnologias",
       stack_aria_label: "Tecnologias",
       stack_java_label: "Java",
