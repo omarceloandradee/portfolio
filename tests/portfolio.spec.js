@@ -60,6 +60,15 @@ test("language switches to Brazilian Portuguese and persists across reload", asy
     "Desenvolvedor de software.",
   );
   await expect(page.locator(".skip-link")).toHaveText("Pular para o conteúdo");
+  const portfolioCard = page.locator(".project").filter({
+    has: page.getByRole("heading", {
+      name: "Portfólio pessoal",
+      exact: true,
+    }),
+  });
+  await expect(
+    portfolioCard.getByRole("link", { name: "Código-fonte" }),
+  ).toHaveAttribute("href", "https://github.com/omarceloandradee/portfolio");
 
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
@@ -72,6 +81,17 @@ test("language switches to Brazilian Portuguese and persists across reload", asy
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
     "Software Developer.",
   );
+  await expect(
+    page
+      .locator(".project")
+      .filter({
+        has: page.getByRole("heading", {
+          name: "Personal portfolio",
+          exact: true,
+        }),
+      })
+      .getByRole("link", { name: "Source code" }),
+  ).toHaveAttribute("href", "https://github.com/omarceloandradee/portfolio");
 });
 
 test("theme switches and persists across reload", async ({ page }) => {
@@ -294,4 +314,24 @@ test("sitemap is well-formed and security headers are served in local tests", as
     "frame-ancestors 'none'",
   );
   expect(homepage.headers()["x-content-type-options"]).toBe("nosniff");
+});
+
+test("public static output does not expose repository and review files", async ({
+  request,
+}) => {
+  for (const path of [
+    "/README.md",
+    "/package.json",
+    "/vercel.json",
+    "/scripts/build.mjs",
+    "/tests/portfolio.spec.js",
+    "/docs/publication-inventory.md",
+    "/.github/workflows/ci.yml",
+  ]) {
+    const response = await request.get(path);
+    expect(
+      response.status(),
+      `${path} should not be in the public output`,
+    ).toBe(404);
+  }
 });
