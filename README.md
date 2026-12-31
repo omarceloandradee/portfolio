@@ -1,12 +1,10 @@
-# Marcelo Andrade — Portfolio
+# Marcelo Andrade | Portfolio
 
-A static personal portfolio presenting Marcelo Andrade's software development profile, personal projects, selected professional work, and integration and automation case studies.
+I built this portfolio to present my software development projects, selected professional work, and examples of systems integration and automation. The site is available in Portuguese and English.
 
 [![Portfolio homepage preview](img/og-portfolio.jpg)](https://marceloandrade.vercel.app/)
 
 **Live website:** [marceloandrade.vercel.app](https://marceloandrade.vercel.app/)
-
-**Source repository:** [github.com/omarceloandradee/portfolio](https://github.com/omarceloandradee/portfolio)
 
 ## Features
 
@@ -16,11 +14,11 @@ A static personal portfolio presenting Marcelo Andrade's software development pr
 - Accessible mobile navigation, skip link, and reduced-motion support.
 - Local fonts and image assets with responsive image sources.
 - SEO metadata, canonical URL, social sharing image, structured profile data, `robots.txt`, and `sitemap.xml`.
-- Professional work is identified as work completed in professional contexts. This repository contains no client source code.
+- The professional projects are presented separately from my personal projects. This repository contains no client source code.
 
-## Portfolio implementation
+## Stack
 
-The website itself is a static HTML, CSS, and JavaScript project. Images, technology marks, and font files are stored locally. Vercel serves a generated static output directory; no application framework or runtime server is required in production.
+I built the site with HTML, CSS, and JavaScript. Images, icons, and fonts are local. Vercel serves the static files from `dist/`, so the site does not need an application framework or a Node.js server in production.
 
 ## Testing and quality tools
 
@@ -31,17 +29,18 @@ The website itself is a static HTML, CSS, and JavaScript project. Images, techno
 | Formatting    | Prettier                                             |
 | CI            | GitHub Actions                                       |
 
-## Technical competencies presented
+## Technologies featured in the portfolio
 
-The portfolio presents these skills and technologies across its personal projects, professional work, and integration case studies:
+These are the technologies shown across my personal projects, professional work, and integration examples. They are not all dependencies of this website:
 
 - Languages: Python, JavaScript, TypeScript, Java, PHP, and SQL.
 - Web: HTML5, CSS3, React, Next.js, Tailwind CSS, and Vite.
 - Back end and data: Node.js, Express, PostgreSQL, Supabase, MySQL, and Redis.
 - Integrations and automation: REST APIs, Webhooks, Telegram Bot API, n8n, Kommo CRM, Email Parsing, Web Forms, Salesbot, WhatsApp Business, FormSubmit, and Web3Forms.
+- Testing: Playwright and Pytest.
 - Infrastructure and tools: Git, GitHub, GitHub Actions, Docker, Vercel, Postman, VS Code, IntelliJ IDEA, and Figma.
 
-[`portfolio-technologies.md`](portfolio-technologies.md) is the canonical naming list for the skills panel and future GitHub profile synchronization.
+[`portfolio-technologies.md`](portfolio-technologies.md) lists the technology names shared by this site and my GitHub profile.
 
 ## Project structure
 
@@ -97,7 +96,7 @@ The GitHub Actions workflow runs on every push and pull request. It uses `npm ci
 
 ## Accessibility and SEO
 
-The site provides semantic headings and image alternatives, keyboard access to technology tooltips and the mobile menu, a focus-visible skip link, and reduced-motion handling. The language switch updates the document `lang`; theme and language choices are stored locally in the browser. The canonical site URL is `https://marceloandrade.vercel.app/`.
+The language switch updates the document `lang`. The browser stores the language and theme preferences locally. The canonical URL is `https://marceloandrade.vercel.app/`. See the features above for keyboard navigation and reduced-motion support.
 
 ## Third-party assets
 
@@ -111,4 +110,4 @@ Technology marks and local fonts include their license files and source notes un
 
 ## Publication inventory
 
-Before making the repository public, review the current and historical assets described in [`docs/publication-inventory.md`](docs/publication-inventory.md). That inventory includes personal photographs, supplied professional-site captures, and files that remain reachable in the existing Git history.
+The repository is public. I documented the assets and Git history in [`docs/publication-inventory.md`](docs/publication-inventory.md). This includes my photographs, captures of professional projects, and files still accessible in earlier commits.
