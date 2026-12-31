@@ -40,7 +40,7 @@
       project_telegram: "Open on Telegram",
       professional_projects: "Professional projects",
       professional_projects_context:
-        "Selected work delivered in professional contexts.",
+        "Websites I developed as part of my professional work.",
       visit_website: "Visit website",
       kishima_type: "Full-stack development",
       kishima_description:
@@ -127,13 +127,13 @@
       about_p1:
         "I am in my final semester of Systems Analysis and Development at Mackenzie Presbyterian University, with hands-on experience in web development, systems integration, and process automation.",
       about_p2:
-        "My professional experience includes building digital solutions for businesses, working with web applications, APIs, databases, and CRM platforms.",
+        "I work with web applications, APIs, databases, and CRM integrations.",
       about_p3:
-        "In my personal projects, I also explore application architecture, security, automated testing, version control, and software deployment.",
+        "My personal projects are where I put software architecture, security, testing, and deployment into practice.",
       about_p4:
-        "I am especially interested in software engineering, artificial intelligence, and automation, and in building solutions that connect technology with real business needs.",
+        "I'm particularly interested in software engineering, AI, and automation.",
       about_p5:
-        "I am a self-directed learner who values continuous learning. I expand my knowledge through technical documentation, independent study, and hands-on projects. I use AI-assisted tools to support research and development, with an emphasis on software quality and solution validation.",
+        "I like learning on my own through documentation, courses, videos, and personal projects. I use AI tools for research and to speed up development, and I review and test what I implement.",
       sec_stack: "Technologies",
       stack_aria_label: "Technologies",
       stack_java_label: "Java",
@@ -142,7 +142,7 @@
       theme_dark: "Dark",
       theme_toggle_to_light: "Switch to light mode",
       theme_toggle_to_dark: "Switch to dark mode",
-      document_title: "Marcelo Andrade — Software Developer",
+      document_title: "Marcelo Andrade | Software Developer",
       document_description:
         "Marcelo Andrade is a software developer building web applications, integrations, and automations for real-world business problems.",
       menu_open: "Open navigation",
@@ -180,7 +180,7 @@
       project_telegram: "Abrir no Telegram",
       professional_projects: "Projetos profissionais",
       professional_projects_context:
-        "Trabalhos selecionados realizados no contexto profissional.",
+        "Sites que desenvolvi no meu trabalho.",
       visit_website: "Visitar site",
       integration_cases_title: "Integra\u00e7\u00f5es e automa\u00e7\u00f5es",
       integration_cases_intro:
@@ -270,13 +270,13 @@
       about_p1:
         "Estou no último semestre de Análise e Desenvolvimento de Sistemas na Universidade Presbiteriana Mackenzie, com experiência prática em desenvolvimento web, integração de sistemas e automação de processos.",
       about_p2:
-        "Minha trajetória profissional envolve a criação de soluções digitais para empresas, trabalhando com aplicações web, APIs, bancos de dados e plataformas de CRM.",
+        "Trabalho com aplicações web, APIs, bancos de dados e integrações com CRM.",
       about_p3:
-        "Nos meus projetos autorais, também exploro arquitetura de aplicações, segurança, testes automatizados, versionamento e implantação de software.",
+        "Nos meus projetos autorais, coloco em prática conceitos de arquitetura de software, segurança, testes e implantação.",
       about_p4:
-        "Tenho interesse especial em engenharia de software, inteligência artificial e automação, buscando desenvolver soluções que conectem tecnologia às necessidades reais dos negócios.",
+        "Tenho interesse especial em engenharia de software, inteligência artificial e automação.",
       about_p5:
-        "Tenho um perfil autodidata e valorizo o aprendizado contínuo. Busco ampliar meus conhecimentos por meio de documentação técnica, estudos e projetos práticos. Utilizo ferramentas de inteligência artificial como apoio à pesquisa e ao desenvolvimento, com atenção à qualidade e à validação das soluções implementadas.",
+        "Gosto de aprender por conta própria, estudando documentação, cursos, vídeos e desenvolvendo projetos. Uso ferramentas de IA para pesquisar e agilizar o desenvolvimento, com revisão e testes do que implemento.",
       sec_stack: "Tecnologias",
       stack_aria_label: "Tecnologias",
       stack_java_label: "Java",
@@ -285,7 +285,7 @@
       theme_dark: "Escuro",
       theme_toggle_to_light: "Mudar para tema claro",
       theme_toggle_to_dark: "Mudar para tema escuro",
-      document_title: "Marcelo Andrade — Desenvolvedor de software",
+      document_title: "Marcelo Andrade | Desenvolvedor de software",
       document_description:
         "Marcelo Andrade é desenvolvedor de software e cria aplicações web, integrações e automações para resolver problemas reais de negócio.",
       menu_open: "Abrir navegação",
