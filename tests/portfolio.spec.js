@@ -1,0 +1,297 @@
+import { expect, test } from "@playwright/test";
+
+const externalRequests = new WeakMap();
+
+test.beforeEach(async ({ page, baseURL }) => {
+  const requests = [];
+  externalRequests.set(page, requests);
+  page.on("request", (request) => {
+    if (new URL(request.url()).origin !== baseURL) requests.push(request.url());
+  });
+  await page.route("**/*", (route) => {
+    if (new URL(route.request().url()).origin === baseURL)
+      return route.continue();
+    return route.abort();
+  });
+});
+
+test("homepage loads without JavaScript, console, CSP, or external-request errors", async ({
+  page,
+}) => {
+  const pageErrors = [];
+  const consoleErrors = [];
+  page.on("pageerror", (error) => pageErrors.push(error.message));
+  page.on("console", (message) => {
+    if (message.type() === "error") consoleErrors.push(message.text());
+  });
+
+  const response = await page.goto("/");
+  expect(response?.status()).toBe(200);
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await expect
+    .poll(() =>
+      page
+        .locator(".hero__avatar-img")
+        .evaluate((image) => image.complete && image.naturalWidth > 0),
+    )
+    .toBe(true);
+  expect(pageErrors).toEqual([]);
+  expect(consoleErrors).toEqual([]);
+  expect(externalRequests.get(page)).toEqual([]);
+});
+
+test("navigation moves through each section", async ({ page }) => {
+  await page.goto("/");
+  const nav = page.getByRole("navigation", { name: "Primary navigation" });
+  for (const section of ["projects", "about", "stack", "contact"]) {
+    await nav.locator(`a[href="#${section}"]`).click();
+    await expect(page).toHaveURL(new RegExp(`#${section}$`));
+    await expect(page.locator(`#${section}`)).toBeAttached();
+  }
+});
+
+test("language switches to Brazilian Portuguese and persists across reload", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "POR" }).click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(
+    "Desenvolvedor de software.",
+  );
+  await expect(page.locator(".skip-link")).toHaveText("Pular para o conteúdo");
+
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(
+    "Desenvolvedor de software.",
+  );
+
+  await page.getByRole("button", { name: "ENG" }).click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(
+    "Software Developer.",
+  );
+});
+
+test("theme switches and persists across reload", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Switch to light mode" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await expect(
+    page.getByRole("button", { name: "Switch to dark mode" }),
+  ).toHaveAttribute("aria-pressed", "true");
+
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await page.getByRole("button", { name: "Switch to dark mode" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+});
+
+test("mobile menu closes on Escape and navigation restores focus", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const burger = page.getByRole("button", { name: "Open navigation" });
+  await burger.click();
+  const mobileNav = page.getByRole("navigation", { name: "Mobile navigation" });
+  await expect(mobileNav).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(mobileNav).toBeHidden();
+  await expect(burger).toBeFocused();
+
+  await burger.click();
+  await mobileNav.getByRole("link", { name: "Projects" }).click();
+  await expect(page).toHaveURL(/#projects$/);
+  await expect(mobileNav).toBeHidden();
+  await expect(burger).toBeFocused();
+});
+
+test("skip link is first in keyboard order and focuses main content", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const skip = page.getByRole("link", { name: "Skip to content" });
+  await page.keyboard.press("Tab");
+  await expect(skip).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#main-content$/);
+  await expect(page.locator("main")).toBeFocused();
+});
+
+test("technology tooltips are available from keyboard focus", async ({
+  page,
+}) => {
+  await page.goto("/#stack");
+  const python = page.locator('#stack .stack-logo[aria-label="Python"]');
+  await python.focus();
+  await expect(python).toBeFocused();
+  const tooltip = page.locator('#stack li[data-tooltip="Python"]');
+  await expect
+    .poll(() =>
+      tooltip.evaluate((item) => getComputedStyle(item, "::after").visibility),
+    )
+    .toBe("visible");
+  expect(
+    await tooltip.evaluate((item) => getComputedStyle(item, "::after").content),
+  ).toBe('"Python"');
+});
+
+test("personal, professional, and integration projects and diagrams are present", async ({
+  page,
+}) => {
+  await page.goto("/");
+  for (const title of [
+    "Novelo",
+    "Task Reminder Bot 2.0",
+    "Personal portfolio",
+    "Kishima",
+    "Torino EP",
+    "ADB PRO",
+    "Sylvania",
+    "Vieira Costa",
+    "Movimento das Dunas",
+  ]) {
+    await expect(
+      page.getByRole("heading", { name: title, exact: true }),
+    ).toBeAttached();
+  }
+  await expect(
+    page.getByRole("heading", { name: "eFormei + Kommo Integration" }),
+  ).toBeAttached();
+  await expect(
+    page.getByRole("heading", { name: "Lead Capture Automation" }),
+  ).toBeAttached();
+  await expect(
+    page.getByRole("heading", { name: "Sales Support Automation" }),
+  ).toBeAttached();
+  await expect(
+    page.getByRole("img", { name: /eFormei connects/ }),
+  ).toBeAttached();
+  await expect(
+    page.getByRole("img", { name: /Web form, received email/ }),
+  ).toBeAttached();
+  await expect(
+    page.getByRole("img", { name: /WhatsApp through Salesbot/ }),
+  ).toBeAttached();
+});
+
+test("all local images and font files load without external requests", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.evaluate(async () => {
+    const images = [...document.images];
+    for (const image of images) {
+      image.loading = "eager";
+      image.scrollIntoView();
+      await image.decode();
+    }
+    await Promise.all([
+      document.fonts.load('700 16px "Anybody"'),
+      document.fonts.load('400 16px "Outfit"'),
+      document.fonts.load('400 16px "JetBrains Mono"'),
+    ]);
+  });
+  const imageFailures = await page
+    .locator("img")
+    .evaluateAll((images) =>
+      images
+        .filter((image) => !image.complete || image.naturalWidth === 0)
+        .map((image) => image.currentSrc),
+    );
+  expect(imageFailures).toEqual([]);
+  const fontStatus = await page.evaluate(() =>
+    ["Anybody", "Outfit", "JetBrains Mono"].map((family) => [
+      family,
+      document.fonts.check(`16px "${family}"`),
+    ]),
+  );
+  expect(fontStatus).toEqual([
+    ["Anybody", true],
+    ["Outfit", true],
+    ["JetBrains Mono", true],
+  ]);
+  expect(externalRequests.get(page)).toEqual([]);
+});
+
+test("has no horizontal page overflow at desktop, tablet, and mobile widths with overflow-x hidden disabled", async ({
+  page,
+}) => {
+  await page.goto("/");
+  for (const width of [1920, 1440, 1280, 768, 390]) {
+    await page.setViewportSize({ width, height: width <= 768 ? 1024 : 900 });
+    const result = await page.evaluate(async () => {
+      const body = document.body;
+      const root = document.documentElement;
+      const previous = [body.style.overflowX, root.style.overflowX];
+      body.style.setProperty("overflow-x", "visible", "important");
+      root.style.setProperty("overflow-x", "visible", "important");
+      await new Promise((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(resolve)),
+      );
+      const viewportWidth = document.documentElement.clientWidth;
+      const scrollWidth = Math.max(body.scrollWidth, root.scrollWidth);
+      const offenders = [...body.querySelectorAll("*")]
+        .map((element) => ({ element, rect: element.getBoundingClientRect() }))
+        .filter(({ element, rect }) => {
+          if (rect.width === 0 || rect.height === 0 || element.closest("svg"))
+            return false;
+          const style = getComputedStyle(element);
+          return (
+            style.position !== "fixed" &&
+            (rect.left < -2 || rect.right > viewportWidth + 2)
+          );
+        })
+        .slice(0, 12)
+        .map(
+          ({ element, rect }) =>
+            `${element.tagName.toLowerCase()}.${String(element.className).replaceAll(" ", ".")} [${Math.round(rect.left)}, ${Math.round(rect.right)}]`,
+        );
+      body.style.overflowX = previous[0];
+      root.style.overflowX = previous[1];
+      return { viewportWidth, scrollWidth, offenders };
+    });
+    expect(
+      result.scrollWidth,
+      `Horizontal overflow at ${width}px: ${result.offenders.join(", ")}`,
+    ).toBeLessThanOrEqual(result.viewportWidth + 1);
+  }
+});
+
+test("reduced-motion preference suppresses reveal animation", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const reveal = page.locator(".anim-reveal").first();
+  await expect(reveal).toHaveClass(/is-visible/);
+  const animationDuration = await reveal.evaluate(
+    (element) => getComputedStyle(element).animationDuration,
+  );
+  expect(Number.parseFloat(animationDuration)).toBeLessThan(0.001);
+});
+
+test("sitemap is well-formed and security headers are served in local tests", async ({
+  page,
+  request,
+}) => {
+  const sitemapResponse = await request.get("/sitemap.xml");
+  expect(sitemapResponse.ok()).toBe(true);
+  const sitemap = await sitemapResponse.text();
+  const xmlIsValid = await page.evaluate((value) => {
+    const document = new DOMParser().parseFromString(value, "application/xml");
+    return (
+      !document.querySelector("parsererror") &&
+      document.documentElement.localName === "urlset"
+    );
+  }, sitemap);
+  expect(xmlIsValid).toBe(true);
+
+  const homepage = await request.get("/");
+  expect(homepage.headers()["content-security-policy"]).toContain(
+    "frame-ancestors 'none'",
+  );
+  expect(homepage.headers()["x-content-type-options"]).toBe("nosniff");
+});
