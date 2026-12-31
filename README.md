@@ -6,6 +6,8 @@ A static personal portfolio presenting Marcelo Andrade's software development pr
 
 **Live website:** [marceloandrade.vercel.app](https://marceloandrade.vercel.app/)
 
+**Source repository:** [github.com/omarceloandradee/portfolio](https://github.com/omarceloandradee/portfolio)
+
 ## Features
 
 - Portuguese and English content with matching page language metadata.
@@ -16,20 +18,30 @@ A static personal portfolio presenting Marcelo Andrade's software development pr
 - SEO metadata, canonical URL, social sharing image, structured profile data, `robots.txt`, and `sitemap.xml`.
 - Professional work is identified as work completed in professional contexts. This repository contains no client source code.
 
-## Technologies
+## Portfolio implementation
 
-| Area           | Technologies                                                                                                                        |
-| -------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Languages      | Python, JavaScript, TypeScript, Java, PHP, SQL                                                                                      |
-| Front end      | HTML5, CSS3, React, Next.js, Tailwind CSS, Vite                                                                                     |
-| Back end       | Node.js, Express                                                                                                                    |
-| Data           | PostgreSQL, Supabase, MySQL, Redis                                                                                                  |
-| Integrations   | REST APIs, Webhooks, Telegram Bot API, n8n, Kommo CRM, Email Parsing, Web Forms, Salesbot, WhatsApp Business, FormSubmit, Web3Forms |
-| Testing        | Playwright, Pytest                                                                                                                  |
-| Infrastructure | Git, GitHub, GitHub Actions, Docker, Vercel                                                                                         |
-| Tools          | Postman, VS Code, IntelliJ IDEA, Figma                                                                                              |
+The website itself is a static HTML, CSS, and JavaScript project. Images, technology marks, and font files are stored locally. Vercel serves a generated static output directory; no application framework or runtime server is required in production.
 
-The naming source for the current portfolio list is [`portfolio-technologies.md`](portfolio-technologies.md).
+## Testing and quality tools
+
+| Area          | Technologies                                         |
+| ------------- | ---------------------------------------------------- |
+| Browser tests | Playwright                                           |
+| Static checks | Node.js syntax checks and local-reference validation |
+| Formatting    | Prettier                                             |
+| CI            | GitHub Actions                                       |
+
+## Technical competencies presented
+
+The portfolio presents these skills and technologies across its personal projects, professional work, and integration case studies:
+
+- Languages: Python, JavaScript, TypeScript, Java, PHP, and SQL.
+- Web: HTML5, CSS3, React, Next.js, Tailwind CSS, and Vite.
+- Back end and data: Node.js, Express, PostgreSQL, Supabase, MySQL, and Redis.
+- Integrations and automation: REST APIs, Webhooks, Telegram Bot API, n8n, Kommo CRM, Email Parsing, Web Forms, Salesbot, WhatsApp Business, FormSubmit, and Web3Forms.
+- Infrastructure and tools: Git, GitHub, GitHub Actions, Docker, Vercel, Postman, VS Code, IntelliJ IDEA, and Figma.
+
+[`portfolio-technologies.md`](portfolio-technologies.md) is the canonical naming list for the skills panel and future GitHub profile synchronization.
 
 ## Project structure
 
@@ -38,7 +50,7 @@ The naming source for the current portfolio list is [`portfolio-technologies.md`
 ├── .github/workflows/ci.yml  # GitHub Actions checks for pushes and pull requests
 ├── docs/                     # Publication and privacy inventory
 ├── img/                      # Portfolio images, local fonts, and attributed icons
-├── scripts/                  # Static preview server and local reference validation
+├── scripts/                  # Static build, preview server, and validation
 ├── tests/                    # Playwright browser tests
 ├── index.html                # Static page structure and metadata
 ├── main.js                   # Language, theme, navigation, and reveal behavior
@@ -46,8 +58,12 @@ The naming source for the current portfolio list is [`portfolio-technologies.md`
 ├── theme-init.js             # Theme setup before the stylesheet is rendered
 ├── robots.txt
 ├── sitemap.xml
-└── vercel.json               # Static hosting security headers
+└── vercel.json               # Static output and hosting security headers
 ```
+
+## Public static output
+
+Vercel runs `npm run build` and serves only the generated `dist/` directory. The build copies the site entry point, local JavaScript and CSS, `robots.txt`, `sitemap.xml`, and `img/` (including required third-party license notices). Repository documentation, tests, scripts, package manifests, and Vercel configuration stay outside the deployed output.
 
 ## Run locally
 
@@ -64,6 +80,8 @@ Open the local URL printed by the server, normally `http://127.0.0.1:4173/`. The
 
 ```sh
 npm ci
+npm run build
+npm run validate:output
 npx playwright install chromium
 npm run check:syntax
 npm run format:check
@@ -71,7 +89,7 @@ npm run validate
 npm test
 ```
 
-The Playwright suite runs Chromium against the local static server. It blocks requests to other origins and covers navigation, preferences, keyboard behavior, project and diagram presence, local assets, responsive overflow, reduced motion, the sitemap, and the configured security headers.
+The Playwright suite runs Chromium against the generated static output. It blocks requests to other origins and covers navigation, preferences, keyboard behavior, project and diagram presence, local assets, responsive overflow, reduced motion, the sitemap, configured security headers, and exclusion of repository-only files from the public output.
 
 ## Continuous integration
 
