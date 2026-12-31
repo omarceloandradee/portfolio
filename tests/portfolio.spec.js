@@ -280,6 +280,130 @@ test("has no horizontal page overflow at desktop, tablet, and mobile widths with
   }
 });
 
+test("integration diagrams stay inside their cards at responsive widths in both languages and themes", async ({
+  page,
+}) => {
+  await page.goto("/#projects");
+  const grid = page.locator(".integration-cases__grid");
+  const widths = [
+    320, 360, 375, 390, 414, 430, 480, 600, 768, 1024, 1440, 1920,
+  ];
+
+  for (const language of ["en", "pt"]) {
+    await page.locator(`[data-lang="${language}"]`).click();
+
+    for (const theme of ["dark", "light"]) {
+      await page.evaluate((nextTheme) => {
+        document.documentElement.dataset.theme = nextTheme;
+      }, theme);
+
+      for (const width of widths) {
+        await page.setViewportSize({ width, height: 900 });
+        const result = await grid.evaluate((element) => {
+          const cards = [...element.querySelectorAll(":scope > .project")];
+          const diagramResults = cards.map((card, cardIndex) => {
+            const diagram = card.querySelector(".integration-diagram");
+            const bounds = diagram.getBoundingClientRect();
+            const content = diagram.querySelector(
+              ".integration-diagram__content",
+            );
+            const contentBounds = content.getBoundingClientRect();
+            let flowBounds;
+            if (diagram.classList.contains("integration-diagram--support")) {
+              const flow = diagram.querySelector(".support-flow");
+              const handoff = diagram.querySelector(".support-handoff");
+              const flowRect = flow.getBoundingClientRect();
+              const handoffRect = handoff.getBoundingClientRect();
+              flowBounds = {
+                left: Math.min(flowRect.left, handoffRect.left),
+                right: Math.max(flowRect.right, handoffRect.right),
+                top: Math.min(flowRect.top, handoffRect.top),
+                bottom: Math.max(flowRect.bottom, handoffRect.bottom),
+              };
+            } else {
+              flowBounds = diagram
+                .querySelector(".architecture-flow, .pipeline-flow")
+                .getBoundingClientRect();
+            }
+            const overflowing = [...diagram.querySelectorAll("*")]
+              .map((child) => ({
+                child,
+                rect: child.getBoundingClientRect(),
+              }))
+              .filter(({ rect }) => rect.width > 0 && rect.height > 0)
+              .filter(
+                ({ rect }) =>
+                  rect.left < bounds.left - 1 ||
+                  rect.right > bounds.right + 1 ||
+                  rect.top < bounds.top - 1 ||
+                  rect.bottom > bounds.bottom + 1,
+              )
+              .map(
+                ({ child, rect }) =>
+                  `${child.tagName.toLowerCase()}.${String(child.className).replaceAll(" ", ".")} [${Math.round(rect.left - bounds.left)}, ${Math.round(rect.top - bounds.top)}]-[${Math.round(rect.right - bounds.left)}, ${Math.round(rect.bottom - bounds.top)}]`,
+              );
+
+            return {
+              cardIndex,
+              centered: {
+                x:
+                  (flowBounds.left + flowBounds.right) / 2 -
+                  (contentBounds.left + contentBounds.right) / 2,
+                y:
+                  (flowBounds.top + flowBounds.bottom) / 2 -
+                  (contentBounds.top + contentBounds.bottom) / 2,
+              },
+              bounds: {
+                left: bounds.left,
+                right: bounds.right,
+                width: bounds.width,
+              },
+              overflowing,
+            };
+          });
+          const cardRects = cards.map((card) => card.getBoundingClientRect());
+          const columnCount = new Set(
+            cardRects.map((rect) => Math.round(rect.left)),
+          ).size;
+
+          return { diagramResults, columnCount };
+        });
+
+        const expectedColumns = width <= 760 ? 1 : width < 1200 ? 2 : 3;
+        expect(
+          result.columnCount,
+          `${language}/${theme} at ${width}px should render ${expectedColumns} integration column(s)`,
+        ).toBe(expectedColumns);
+        if (width <= 760) {
+          const widths = await grid.evaluate((element) => {
+            const gridWidth = element.getBoundingClientRect().width;
+            return [...element.querySelectorAll(":scope > .project")].map(
+              (card) =>
+                Math.abs(card.getBoundingClientRect().width - gridWidth),
+            );
+          });
+          expect(
+            widths.every((difference) => difference <= 1),
+            `${language}/${theme} at ${width}px should use the full available mobile width`,
+          ).toBe(true);
+        }
+        expect(
+          result.diagramResults.filter(
+            (diagram) =>
+              Math.abs(diagram.centered.x) > 2 ||
+              Math.abs(diagram.centered.y) > 2,
+          ),
+          `${language}/${theme} at ${width}px has a flow that is not centered in its diagram area`,
+        ).toEqual([]);
+        expect(
+          result.diagramResults.filter((diagram) => diagram.overflowing.length),
+          `${language}/${theme} at ${width}px has diagram children outside their media bounds: ${JSON.stringify(result.diagramResults)}`,
+        ).toEqual([]);
+      }
+    }
+  }
+});
+
 test("reduced-motion preference suppresses reveal animation", async ({
   page,
 }) => {
