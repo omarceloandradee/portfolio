@@ -1,300 +1,1487 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-  <script>
-    (function () {
-      try {
-        var savedTheme = localStorage.getItem("portfolio-theme");
-        document.documentElement.setAttribute(
-          "data-theme",
-          savedTheme === "light" ? "light" : "dark"
-        );
-      } catch (error) {
-        document.documentElement.setAttribute("data-theme", "dark");
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#131315" />
+    <meta
+      name="description"
+      content="Marcelo Andrade is a software developer building web applications, integrations, and automations for real-world business problems."
+    />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content="Marcelo Andrade — Software Developer" />
+    <meta
+      property="og:description"
+      content="Web applications, integrations, and automations for real-world business problems."
+    />
+    <meta property="og:url" content="https://marceloandrade.vercel.app/" />
+    <meta
+      property="og:image"
+      content="https://marceloandrade.vercel.app/img/og-portfolio.jpg"
+    />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Marcelo Andrade's portfolio hero and software developer profile"
+    />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Marcelo Andrade — Software Developer" />
+    <meta
+      name="twitter:description"
+      content="Web applications, integrations, and automations for real-world business problems."
+    />
+    <meta
+      name="twitter:image"
+      content="https://marceloandrade.vercel.app/img/og-portfolio.jpg"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="Marcelo Andrade's portfolio hero and software developer profile"
+    />
+    <meta name="color-scheme" content="dark light" />
+    <title>Marcelo Andrade — Software Developer</title>
+    <link rel="canonical" href="https://marceloandrade.vercel.app/" />
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+    <script src="theme-init.js"></script>
+    <link
+      rel="preload"
+      href="img/fonts/anybody/anybody-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": "https://marceloandrade.vercel.app/",
+        "name": "Marcelo Andrade — Software Developer",
+        "mainEntity": {
+          "@type": "Person",
+          "name": "Marcelo Andrade",
+          "jobTitle": "Software Developer",
+          "url": "https://marceloandrade.vercel.app/",
+          "image": "https://marceloandrade.vercel.app/img/foto_marcelo.webp",
+          "sameAs": [
+            "https://github.com/omarceloandradee",
+            "https://www.linkedin.com/in/marcelo-leite-de-andrade-neto/"
+          ]
+        }
       }
-    })();
-  </script>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Marcelo Andrade — Desenvolvedor Back-end</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Anybody:ital,wght@0,100..900;1,100..900&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap"
-    rel="stylesheet" />
-  <link rel="stylesheet" type='text/css' href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
-  <link rel="stylesheet" href="styles.css" />
-</head>
-
-<body>
-  <header class="site-header">
-    <a class="logo" href="#home" data-magnetic>
-      <span class="logo__tag">&lt;</span>Marcelo <span class="logo__name-part">Andrade</span><span class="logo__tag">/&gt;</span>
-    </a>
-    <nav class="nav" aria-label="Primary">
-      <a href="#home" data-nav data-i18n="nav_home">Home</a>
-      <a href="#projects" data-nav data-i18n="nav_projects">Projects</a>
-      <a href="#about" data-nav data-i18n="nav_about">About</a>
-      <a href="#stack" data-nav data-i18n="nav_stack">Stack</a>
-      <a href="#contact" data-nav data-i18n="nav_contact">Contact</a>
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content" data-i18n="skip_content"
+      >Skip to content</a
+    >
+    <header class="site-header">
+      <a class="logo" href="#home" aria-label="Marcelo Andrade, home"
+        ><span class="logo__tag" aria-hidden="true">&lt;</span>Marcelo
+        <span class="logo__name-part">Andrade</span
+        ><span class="logo__tag" aria-hidden="true">/&gt;</span></a
+      >
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#home" data-nav data-i18n="nav_home">Home</a>
+        <a href="#projects" data-nav data-i18n="nav_projects">Projects</a>
+        <a href="#about" data-nav data-i18n="nav_about">About</a>
+        <a href="#stack" data-nav data-i18n="nav_stack">Technologies</a>
+        <a href="#contact" data-nav data-i18n="nav_contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <div class="lang-switcher" role="group" aria-label="Language">
+          <button
+            type="button"
+            class="lang-btn active"
+            data-lang="en"
+            aria-pressed="true"
+          >
+            ENG</button
+          ><span class="lang-sep" aria-hidden="true">/</span
+          ><button
+            type="button"
+            class="lang-btn"
+            data-lang="pt"
+            aria-pressed="false"
+          >
+            POR
+          </button>
+        </div>
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-label="Switch to light mode"
+          aria-pressed="false"
+        >
+          <span class="theme-toggle__icons" aria-hidden="true"
+            ><svg
+              class="theme-toggle__icon theme-toggle__icon--sun"
+              viewBox="0 0 24 24"
+            >
+              <circle cx="12" cy="12" r="4.5" fill="currentColor" />
+              <path
+                d="M12 2.5V5.25M12 18.75V21.5M21.5 12H18.75M5.25 12H2.5M18.72 5.28L16.78 7.22M7.22 16.78L5.28 18.72M18.72 18.72L16.78 16.78M7.22 7.22L5.28 5.28"
+                fill="none"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-width="1.8"
+              /></svg
+            ><svg
+              class="theme-toggle__icon theme-toggle__icon--moon"
+              viewBox="0 0 24 24"
+            >
+              <path
+                d="M18.5 14.25A7.25 7.25 0 0 1 9.75 5.5a7.8 7.8 0 1 0 8.75 8.75Z"
+                fill="currentColor"
+              /></svg></span
+          ><span class="theme-toggle__label" data-theme-label>Light</span>
+        </button>
+        <button
+          type="button"
+          class="nav-burger"
+          id="navBurger"
+          aria-label="Open navigation"
+          aria-expanded="false"
+          aria-controls="mobileNav"
+        >
+          <span></span><span></span>
+        </button>
+      </div>
+    </header>
+    <nav
+      class="mobile-nav"
+      id="mobileNav"
+      aria-label="Mobile navigation"
+      hidden
+    >
+      <a href="#home" data-i18n="nav_home">Home</a
+      ><a href="#projects" data-i18n="nav_projects">Projects</a
+      ><a href="#about" data-i18n="nav_about">About</a
+      ><a href="#stack" data-i18n="nav_stack">Technologies</a
+      ><a href="#contact" data-i18n="nav_contact">Contact</a>
     </nav>
-    <div class="header-actions">
-      <div class="lang-switcher">
-        <button type="button" class="lang-btn active" data-lang="en">ENG</button>
-        <span class="lang-sep">/</span>
-        <button type="button" class="lang-btn" data-lang="pt">POR</button>
-      </div>
-      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to light mode" aria-pressed="false">
-        <span class="theme-toggle__icons" aria-hidden="true">
-          <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" focusable="false">
-            <circle cx="12" cy="12" r="4.5" fill="currentColor" />
-            <path d="M12 2.5V5.25M12 18.75V21.5M21.5 12H18.75M5.25 12H2.5M18.72 5.28L16.78 7.22M7.22 16.78L5.28 18.72M18.72 18.72L16.78 16.78M7.22 7.22L5.28 5.28" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" />
-          </svg>
-          <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" focusable="false">
-            <path d="M18.5 14.25A7.25 7.25 0 0 1 9.75 5.5a7.8 7.8 0 1 0 8.75 8.75Z" fill="currentColor" />
-          </svg>
-        </span>
-        <span class="theme-toggle__label" data-theme-label>Light</span>
-      </button>
-      <button type="button" class="nav-burger" id="navBurger" aria-label="Menu" aria-expanded="false">
-        <span></span><span></span>
-      </button>
-    </div>
-  </header>
 
-  <div class="mobile-nav" id="mobileNav" hidden>
-    <a href="#home" data-i18n="nav_home">Home</a>
-    <a href="#projects" data-i18n="nav_projects">Projects</a>
-    <a href="#about" data-i18n="nav_about">About</a>
-    <a href="#stack" data-i18n="nav_stack">Stack</a>
-    <a href="#contact" data-i18n="nav_contact">Contact</a>
-  </div>
-
-  <main>
-    <section id="home" class="hero" data-section>
-      <div class="hero__content hero__content--center">
-        <div class="hero__avatar anim-blur-in" style="--d: 0.05s">
-          <img src="img/foto_perfil.jpg.jpeg" alt="Marcelo Andrade" class="hero__avatar-img" />
-        </div>
-        <p class="hero__eyebrow anim-blur-in" style="--d: 0.1s" data-i18n="hero_eyebrow">
-          Hey, I&rsquo;m Marcelo Andrade
-        </p>
-
-        <h1 class="hero__title">
-          <span class="hero__line">
-            <span class="hero__em word" style="--i: 0" data-i18n="hero_dev">Developer</span>
-            <span class="accent word word--glow" style="--i: 1" data-i18n="hero_back">Back End</span>
-          </span>
-        </h1>
-
-        <div class="hero__cta anim-blur-in" style="--d: 0.55s">
-          <a class="btn btn--solid btn--interactive" href="#projects" data-magnetic>
-            <span class="btn__fill"></span>
-            <span class="btn__text" data-i18n="hero_view">View work</span>
-            <svg class="btn__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-            </svg>
-          </a>
-          <a class="btn btn--line" href="#contact" data-magnetic data-i18n="hero_contact">Contact</a>
-        </div>
-      </div>
-
-      <div class="hero__scroll" aria-hidden="true">
-        <span class="hero__scroll-line"></span>
-        <span class="hero__scroll-text" data-i18n="hero_scroll">Scroll</span>
-      </div>
-    </section>
-
-    <section id="projects" class="section section--projects" data-section>
-      <div class="section__inner section__inner--narrow">
-        <div class="section__head section__head--center anim-reveal">
-          <h2 class="section__label"><span class="accent"></span> <span data-i18n="sec_projects">Projects</span></h2>
-        </div>
-        <div class="projects-carousel anim-reveal" data-carousel>
-          <button type="button" class="carousel__btn carousel__btn--prev" id="carouselPrev"
-            aria-label="Previous project">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M15 6L9 12L15 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round" />
-            </svg>
-          </button>
-          <div class="carousel__viewport" id="carouselViewport">
-            <div class="carousel__track" id="carouselTrack">
-              <article class="project carousel__slide" data-tilt>
-                <div class="project__thumb project__thumb--a" aria-hidden="true">
-                  <img src="img/apex_flow.png" alt="Apex Flow Dashboard" class="project__image">
-                  <div class="project__shine"></div>
-                </div>
-                <div class="project__body">
-                  <h3 class="project__name">Apex Flow</h3>
-                  <p class="project__meta" data-i18n="proj_1_meta">SaaS · Dashboard · UX/UI</p>
-                  <div class="project__actions">
-                    <a href="https://github.com/omarceloandradee/apex_flow" target="_blank" rel="noopener noreferrer" class="project__link project__link--code">
-                      &lt; ver código &gt;
-                    </a>
-                    <a href="https://apex-flow-topaz.vercel.app" target="_blank" rel="noopener noreferrer" class="project__link project__link--demo">
-                      ver projeto
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                    </a>
-                  </div>
-                </div>
-              </article>
-              <article class="project carousel__slide" data-tilt>
-                <div class="project__thumb project__thumb--b" aria-hidden="true">
-                  <img src="img/task_reminder.png" alt="Task Reminder Bot" class="project__image">
-                  <div class="project__shine"></div>
-                </div>
-                <div class="project__body">
-                  <h3 class="project__name">Task Reminder Bot</h3>
-                  <p class="project__meta" data-i18n="proj_2_meta">Bot · Telegram · Python</p>
-                  <div class="project__actions">
-                    <a href="https://github.com/omarceloandradee/task-reminder-bot" target="_blank" rel="noopener noreferrer" class="project__link project__link--code">
-                      &lt; ver código &gt;
-                    </a>
-                    <a href="https://t.me/AutomatedTaskReminder_Bot" target="_blank" rel="noopener noreferrer" class="project__link project__link--demo">
-                      ver projeto
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                    </a>
-                  </div>
-                </div>
-              </article>
-              <article class="project carousel__slide" data-tilt>
-                <div class="project__thumb project__thumb--c" aria-hidden="true">
-                  <img src="img/bc_gestao.png" alt="BC Gestão Contábil" class="project__image">
-                  <div class="project__shine"></div>
-                </div>
-                <div class="project__body">
-                  <h3 class="project__name">BC Gestão Contábil</h3>
-                  <p class="project__meta" data-i18n="proj_3_meta">Contabilidade · Web · Premium</p>
-                  <div class="project__actions">
-                    <a href="https://github.com/omarceloandradee/bc-gestao-contabil" target="_blank" rel="noopener noreferrer" class="project__link project__link--code">
-                      &lt; ver código &gt;
-                    </a>
-                    <a href="https://bc-gestao-contabil.vercel.app" target="_blank" rel="noopener noreferrer" class="project__link project__link--demo">
-                      ver projeto
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                    </a>
-                  </div>
-                </div>
-              </article>
-              <article class="project carousel__slide" data-tilt>
-                <div class="project__thumb project__thumb--d" aria-hidden="true">
-                  <img src="img/authentic_salon.png" alt="Authentic Salon" class="project__image">
-                  <div class="project__shine"></div>
-                </div>
-                <div class="project__body">
-                  <h3 class="project__name">Authentic Salon</h3>
-                  <p class="project__meta" data-i18n="proj_4_meta">Beleza · Salão · Premium</p>
-                  <div class="project__actions">
-                    <a href="https://github.com/omarceloandradee/authentic_salon" target="_blank" rel="noopener noreferrer" class="project__link project__link--code">
-                      &lt; ver código &gt;
-                    </a>
-                    <a href="https://authentic-salon.vercel.app" target="_blank" rel="noopener noreferrer" class="project__link project__link--demo">
-                      ver projeto
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                    </a>
-                  </div>
-                </div>
-              </article>
-            </div>
+    <main id="main-content" tabindex="-1">
+      <section id="home" class="hero" data-section>
+        <div class="hero__content hero__content--refresh">
+          <div class="hero__avatar">
+            <img
+              src="img/foto_marcelo-hero.webp"
+              srcset="
+                img/foto_marcelo-hero-480.webp  480w,
+                img/foto_marcelo-hero.webp     1200w
+              "
+              sizes="(max-width: 640px) 120px, 148px"
+              alt="Portrait of Marcelo Andrade showing his face and shoulders"
+              data-i18n-alt="hero_image_alt"
+              class="hero__avatar-img"
+              width="1200"
+              height="1200"
+              fetchpriority="high"
+            />
           </div>
-          <button type="button" class="carousel__btn carousel__btn--next" id="carouselNext" aria-label="Next project">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                stroke-linejoin="round" />
-            </svg>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <section id="about" class="section section--about" data-section>
-      <div class="section__inner">
-        <div class="section__head section__head--center anim-reveal">
-          <h2 class="section__label"><span class="accent"></span> <span data-i18n="sec_about">About</span></h2>
-        </div>
-        <div class="about__layout about__layout--center">
-          <div class="about__visual anim-reveal" data-tilt>
-            <div class="about__ring" aria-hidden="true"></div>
-            <div class="about__card">
-              <img src="img/foto_perfil.jpg.jpeg" alt="Marcelo Andrade" class="about__image" />
-            </div>
-          </div>
-          <div class="about__copy about__copy--center">
-            <p class="about__lead anim-reveal" data-i18n="about_text">
-              Hello, I am Marcelo, an Analysis and Systems Development student at Mackenzie, currently in my third semester.<br><br>I have focused my evolution on Back-end development, seeking to truly understand how systems work behind the scenes: logic, structure, and everything that supports a well-built application.<br><br>I have also been exploring the front-end, which helps me see development more completely and build better thought-out projects.<br><br>I am at the beginning of my journey, but with a clear vision: to constantly evolve, learn practically, and turn knowledge into increasingly solid projects.
+          <div class="hero__copy">
+            <p class="hero__eyebrow" data-i18n="hero_greeting">
+              Hi, I'm Marcelo Andrade.
             </p>
+            <h1 class="hero__title">
+              <span data-i18n="hero_title_start">Software</span>
+              <span class="accent" data-i18n="hero_title_accent"
+                >Developer.</span
+              >
+            </h1>
+            <p class="hero__description" data-i18n="hero_description">
+              I build web applications, integrations, and automations to solve
+              real-world business problems.
+            </p>
+            <div class="hero__cta">
+              <a class="btn btn--solid btn--interactive" href="#projects"
+                ><span class="btn__text" data-i18n="hero_view"
+                  >View projects</span
+                ><svg
+                  class="btn__icon"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M7 17L17 7M17 7H8M17 7V16"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  /></svg
+              ></a>
+              <a class="btn btn--line" href="#contact" data-i18n="hero_contact"
+                >Contact</a
+              >
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section id="stack" class="section section--stack" data-section>
-      <div class="section__inner">
-        <div class="section__head section__head--center anim-reveal">
-          <h2 class="section__label"><span class="accent"></span> <span data-i18n="sec_stack">Stack</span></h2>
+      <section id="projects" class="section section--projects" data-section>
+        <div class="section__inner">
+          <div class="section__head section__head--center anim-reveal">
+            <h2 class="section__label">
+              <span class="accent" aria-hidden="true">/</span
+              ><span data-i18n="sec_projects">Projects</span>
+            </h2>
+          </div>
+          <h3 class="subsection-title" data-i18n="personal_projects">
+            Personal projects
+          </h3>
+          <div class="project-grid">
+            <article class="project anim-reveal">
+              <a
+                class="project__media"
+                data-cover-slot="novelo"
+                href="https://novelo-demo.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open the Novelo demo"
+                data-i18n-aria-label="novelo_demo_label"
+                ><img
+                  src="img/novelo-cover.webp"
+                  srcset="
+                    img/novelo-cover-800.webp  800w,
+                    img/novelo-cover.webp     1600w
+                  "
+                  sizes="(max-width: 720px) calc(100vw - 2.5rem), (max-width: 1100px) calc((100vw - 4rem) / 2), 440px"
+                  alt="Novelo sign-in screen with its report dashboard illustration"
+                  data-i18n-alt="novelo_image_alt"
+                  width="1600"
+                  height="900"
+                  loading="lazy"
+              /></a>
+              <div class="project__body">
+                <div class="project__heading">
+                  <h4 class="project__name">Novelo</h4>
+                  <span class="project__type" data-i18n="project_novelo_type"
+                    >Marketing reporting</span
+                  >
+                </div>
+                <p
+                  class="project__description"
+                  data-i18n="project_novelo_description"
+                >
+                  A platform for managing and publishing marketing reports.
+                </p>
+                <p class="project__tech">
+                  Next.js · React · TypeScript · Tailwind CSS · Supabase ·
+                  PostgreSQL
+                </p>
+                <div class="project__actions">
+                  <a
+                    class="project__link project__link--code"
+                    href="https://github.com/omarceloandradee/novelo"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    ><span data-i18n="project_code">Source code</span
+                    ><span aria-hidden="true">↗</span></a
+                  ><a
+                    class="project__link project__link--demo"
+                    href="https://novelo-demo.vercel.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    ><span data-i18n="project_demo">Live demo</span
+                    ><span aria-hidden="true">↗</span></a
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="project anim-reveal">
+              <a
+                class="project__media"
+                data-cover-slot="task-reminder-bot"
+                href="https://t.me/AutomatedTaskReminder_Bot"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><img
+                  src="img/task-reminder-cover.webp"
+                  srcset="
+                    img/task-reminder-cover-800.webp  800w,
+                    img/task-reminder-cover.webp     1600w
+                  "
+                  sizes="(max-width: 720px) calc(100vw - 2.5rem), (max-width: 1100px) calc((100vw - 4rem) / 2), 440px"
+                  alt="Blue and green Task Reminder logo with a clock and check mark"
+                  data-i18n-alt="task_reminder_image_alt"
+                  width="1600"
+                  height="900"
+                  loading="lazy"
+              /></a>
+              <div class="project__body">
+                <div class="project__heading">
+                  <h4 class="project__name">Task Reminder Bot 2.0</h4>
+                  <span class="project__type" data-i18n="project_bot_type"
+                    >Telegram task management</span
+                  >
+                </div>
+                <p
+                  class="project__description"
+                  data-i18n="project_bot_description"
+                >
+                  Task management and automated reminders through Telegram.
+                </p>
+                <p class="project__tech">
+                  Python · Telegram Bot API · Supabase · PostgreSQL
+                </p>
+                <div class="project__actions">
+                  <a
+                    class="project__link project__link--code"
+                    href="https://github.com/omarceloandradee/task-reminder-bot"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    ><span data-i18n="project_code">Source code</span
+                    ><span aria-hidden="true">↗</span></a
+                  ><a
+                    class="project__link project__link--demo"
+                    href="https://t.me/AutomatedTaskReminder_Bot"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    ><span data-i18n="project_telegram">Open on Telegram</span
+                    ><span aria-hidden="true">↗</span></a
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="project anim-reveal">
+              <div
+                class="project__media project__media--portfolio"
+                data-cover-slot="portfolio"
+              >
+                <img
+                  src="img/portfolio-cover.webp"
+                  srcset="
+                    img/portfolio-cover-800.webp  800w,
+                    img/portfolio-cover.webp     1600w
+                  "
+                  sizes="(max-width: 720px) calc(100vw - 2.5rem), (max-width: 1100px) calc((100vw - 4rem) / 2), 440px"
+                  alt="Screenshot of the portfolio hero with Marcelo's portrait, software developer heading, and project and contact buttons"
+                  data-i18n-alt="portfolio_image_alt"
+                  width="1600"
+                  height="900"
+                  loading="lazy"
+                />
+              </div>
+              <div class="project__body">
+                <div class="project__heading">
+                  <h4 class="project__name" data-i18n="project_portfolio">
+                    Personal portfolio
+                  </h4>
+                  <span class="project__type" data-i18n="project_portfolio_type"
+                    >Professional website</span
+                  >
+                </div>
+                <p
+                  class="project__description"
+                  data-i18n="project_portfolio_description"
+                >
+                  A website presenting my work, projects, and professional
+                  profile.
+                </p>
+                <p class="project__tech">HTML5 · CSS3 · JavaScript</p>
+              </div>
+            </article>
+          </div>
+          <section
+            class="professional-projects"
+            aria-labelledby="professionalProjectsTitle"
+            hidden
+          >
+            <h3
+              class="subsection-title"
+              id="professionalProjectsTitle"
+              data-i18n="professional_projects"
+            >
+              Professional projects
+            </h3>
+            <p
+              class="professional-projects__context"
+              data-i18n="professional_projects_context"
+            >
+              Selected work delivered in professional contexts.
+            </p>
+            <div
+              class="project-grid professional-projects__grid"
+              id="professionalCases"
+            >
+              <article class="project anim-reveal">
+                <div class="project__media">
+                  <img
+                    src="img/kishima-cover.webp"
+                    srcset="
+                      img/kishima-cover-800.webp  800w,
+                      img/kishima-cover.webp     1600w
+                    "
+                    sizes="(max-width: 720px) calc(100vw - 2.5rem), (max-width: 1100px) calc((100vw - 4rem) / 2), 440px"
+                    alt="Kishima industrial website featuring a large machine tool"
+                    data-i18n-alt="kishima_image_alt"
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="project__body">
+                  <div class="project__heading">
+                    <h4 class="project__name">Kishima</h4>
+                    <span class="project__type" data-i18n="kishima_type"
+                      >Full-stack development</span
+                    >
+                  </div>
+                  <p
+                    class="project__description"
+                    data-i18n="kishima_description"
+                  >
+                    Multipage industrial website with a quote request system and
+                    form processing through a custom backend.
+                  </p>
+                  <p class="project__tech">
+                    HTML5 · CSS3 · JavaScript · PHP · MySQL
+                  </p>
+                  <div class="project__actions">
+                    <a
+                      class="project__link project__link--demo"
+                      href="https://kishima.com.br/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Visit Kishima website"
+                      data-i18n-aria-label="kishima_visit"
+                      ><span data-i18n="visit_website">Visit website</span
+                      ><span aria-hidden="true">↗</span></a
+                    >
+                  </div>
+                </div>
+              </article>
+              <article class="project anim-reveal">
+                <div class="project__media">
+                  <img
+                    src="img/torino-cover.webp"
+                    srcset="
+                      img/torino-cover-800.webp  800w,
+                      img/torino-cover.webp     1600w
+                    "
+                    sizes="(max-width: 720px) calc(100vw - 2.5rem), (max-width: 1100px) calc((100vw - 4rem) / 2), 440px"
+                    alt="Torino EP equipment website featuring a forklift"
+                    data-i18n-alt="torino_image_alt"
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="project__body">
+                  <div class="project__heading">
+                    <h4 class="project__name">Torino EP</h4>
+                    <span class="project__type" data-i18n="torino_type"
+                      >Corporate website</span
+                    >
+                  </div>
+                  <p
+                    class="project__description"
+                    data-i18n="torino_description"
+                  >
+                    Commercial website with an equipment catalog, product
+                    filters, and integrated lead-generation forms.
+                  </p>
+                  <p class="project__tech">
+                    HTML5 · CSS3 · JavaScript · Web3Forms
+                  </p>
+                  <div class="project__actions">
+                    <a
+                      class="project__link project__link--demo"
+                      href="https://torino-ep.com.br/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Visit Torino EP website"
+                      data-i18n-aria-label="torino_visit"
+                      ><span data-i18n="visit_website">Visit website</span
+                      ><span aria-hidden="true">↗</span></a
+                    >
+                  </div>
+                </div>
+              </article>
+              <article class="project anim-reveal">
+                <div class="project__media">
+                  <img
+                    src="img/adbpro-cover.webp"
+                    srcset="
+                      img/adbpro-cover-800.webp  800w,
+                      img/adbpro-cover.webp     1600w
+                    "
+                    sizes="(max-width: 720px) calc(100vw - 2.5rem), (max-width: 1100px) calc((100vw - 4rem) / 2), 440px"
+                    alt="ADB PRO industrial website featuring an aerial view of its factory"
+                    data-i18n-alt="adbpro_image_alt"
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="project__body">
+                  <div class="project__heading">
+                    <h4 class="project__name">ADB PRO</h4>
+                    <span class="project__type" data-i18n="adbpro_type"
+                      >Industrial website</span
+                    >
+                  </div>
+                  <p
+                    class="project__description"
+                    data-i18n="adbpro_description"
+                  >
+                    Multipage website presenting products by industrial segment
+                    and quote request forms.
+                  </p>
+                  <p class="project__tech">
+                    HTML5 · CSS3 · JavaScript · FormSubmit
+                  </p>
+                  <div class="project__actions">
+                    <a
+                      class="project__link project__link--demo"
+                      href="https://adbpro.com.br/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Visit ADB PRO website"
+                      data-i18n-aria-label="adbpro_visit"
+                      ><span data-i18n="visit_website">Visit website</span
+                      ><span aria-hidden="true">↗</span></a
+                    >
+                  </div>
+                </div>
+              </article>
+              <article class="project anim-reveal">
+                <div class="project__media">
+                  <img
+                    src="img/sylvania-cover.webp"
+                    srcset="
+                      img/sylvania-cover-800.webp  800w,
+                      img/sylvania-cover.webp     1600w
+                    "
+                    sizes="(max-width: 720px) calc(100vw - 2.5rem), (max-width: 1100px) calc((100vw - 4rem) / 2), 440px"
+                    alt="Sylvania lighting website featuring illuminated city buildings"
+                    data-i18n-alt="sylvania_image_alt"
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="project__body">
+                  <div class="project__heading">
+                    <h4 class="project__name">Sylvania</h4>
+                    <span class="project__type" data-i18n="sylvania_type"
+                      >Commercial website</span
+                    >
+                  </div>
+                  <p
+                    class="project__description"
+                    data-i18n="sylvania_description"
+                  >
+                    Professional lighting website with a product catalog and
+                    structured pages for SEO and commercial lead generation.
+                  </p>
+                  <p class="project__tech">
+                    HTML5 · CSS3 · JavaScript · FormSubmit
+                  </p>
+                  <div class="project__actions">
+                    <a
+                      class="project__link project__link--demo"
+                      href="https://fabricantedelampadas.com.br/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Visit Sylvania website"
+                      data-i18n-aria-label="sylvania_visit"
+                      ><span data-i18n="visit_website">Visit website</span
+                      ><span aria-hidden="true">↗</span></a
+                    >
+                  </div>
+                </div>
+              </article>
+              <article class="project anim-reveal">
+                <div class="project__media">
+                  <img
+                    src="img/vieira-costa-cover.webp"
+                    srcset="
+                      img/vieira-costa-cover-800.webp  800w,
+                      img/vieira-costa-cover.webp     1600w
+                    "
+                    sizes="(max-width: 720px) calc(100vw - 2.5rem), (max-width: 1100px) calc((100vw - 4rem) / 2), 440px"
+                    alt="Vieira Costa website for public procurement consulting featuring a judge's gavel"
+                    data-i18n-alt="vieira_image_alt"
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="project__body">
+                  <div class="project__heading">
+                    <h4 class="project__name">Vieira Costa</h4>
+                    <span class="project__type" data-i18n="vieira_type"
+                      >Landing pages</span
+                    >
+                  </div>
+                  <p
+                    class="project__description"
+                    data-i18n="vieira_description"
+                  >
+                    Lead-generation pages for public procurement services and
+                    BNDES consulting, with integrated forms.
+                  </p>
+                  <p class="project__tech">
+                    HTML5 · CSS3 · JavaScript · Web3Forms
+                  </p>
+                  <div class="project__actions">
+                    <a
+                      class="project__link project__link--demo"
+                      href="https://www.sitedelicitacoes.com.br/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Visit Vieira Costa website"
+                      data-i18n-aria-label="vieira_visit"
+                      ><span data-i18n="visit_website">Visit website</span
+                      ><span aria-hidden="true">↗</span></a
+                    >
+                  </div>
+                </div>
+              </article>
+              <article class="project anim-reveal">
+                <div class="project__media">
+                  <img
+                    src="img/movimento-das-dunas-cover.webp"
+                    srcset="
+                      img/movimento-das-dunas-cover-800.webp  800w,
+                      img/movimento-das-dunas-cover.webp     1600w
+                    "
+                    sizes="(max-width: 720px) calc(100vw - 2.5rem), (max-width: 1100px) calc((100vw - 4rem) / 2), 440px"
+                    alt="Movimento das Dunas book and corporate talks website over a desert landscape"
+                    data-i18n-alt="dunas_image_alt"
+                    width="1600"
+                    height="900"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="project__body">
+                  <div class="project__heading">
+                    <h4 class="project__name">Movimento das Dunas</h4>
+                    <span class="project__type" data-i18n="dunas_type"
+                      >Landing page</span
+                    >
+                  </div>
+                  <p class="project__description" data-i18n="dunas_description">
+                    Landing page presenting a book, its author, and corporate
+                    talks, with an integrated contact form.
+                  </p>
+                  <p class="project__tech">
+                    HTML5 · CSS3 · JavaScript · Web3Forms
+                  </p>
+                  <div class="project__actions">
+                    <a
+                      class="project__link project__link--demo"
+                      href="https://movimentodasdunas.com.br/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Visit Movimento das Dunas website"
+                      data-i18n-aria-label="dunas_visit"
+                      ><span data-i18n="visit_website">Visit website</span
+                      ><span aria-hidden="true">↗</span></a
+                    >
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+          <section
+            class="integration-cases"
+            aria-labelledby="integrationCasesTitle"
+          >
+            <h3
+              class="subsection-title"
+              id="integrationCasesTitle"
+              data-i18n="integration_cases_title"
+            >
+              Integrations &amp; automation
+            </h3>
+            <p
+              class="integration-cases__intro"
+              data-i18n="integration_cases_intro"
+            >
+              Solutions developed for systems integration and business process
+              automation.
+            </p>
+            <div class="project-grid integration-cases__grid">
+              <article class="project anim-reveal">
+                <div
+                  class="project__media integration-diagram integration-diagram--architecture"
+                  role="img"
+                  aria-label="eFormei to middleware to Kommo, with Node.js, Express, and Redis"
+                  data-i18n-aria-label="eformei_diagram_alt"
+                >
+                  <div class="integration-diagram__topline" aria-hidden="true">
+                    <span data-i18n="diagram_architecture"
+                      >SYSTEM ARCHITECTURE</span
+                    ><span class="integration-diagram__meta"
+                      ><i></i> REST API / Webhooks</span
+                    >
+                  </div>
+                  <div class="integration-diagram__content">
+                    <div class="architecture-flow" aria-hidden="true">
+                      <div class="architecture-node architecture-node--source">
+                        <span class="architecture-node__icon"
+                          ><svg viewBox="0 0 24 24">
+                            <rect x="5" y="3.5" width="14" height="17" rx="2" />
+                            <path d="M8 8h8M8 12h8M8 16h5" /></svg></span
+                        ><strong>eFormei</strong
+                        ><small data-i18n="diagram_form_platform"
+                          >Web forms</small
+                        >
+                      </div>
+                      <span class="architecture-link"
+                        ><small data-i18n="diagram_webhook">Webhook</small
+                        ><svg
+                          class="diagram-connection__icon"
+                          viewBox="0 0 24 12"
+                          aria-hidden="true"
+                        >
+                          <path d="M1 6h20m-5-5 5 5-5 5" /></svg
+                      ></span>
+                      <div
+                        class="architecture-node architecture-node--middleware"
+                      >
+                        <span class="architecture-node__icon"
+                          ><svg viewBox="0 0 24 24">
+                            <rect x="3" y="4" width="18" height="7" rx="2" />
+                            <rect x="3" y="14" width="18" height="7" rx="2" />
+                            <path
+                              d="M7 7.5h.01M7 17.5h.01M11 7.5h6M11 17.5h6"
+                            /></svg></span
+                        ><strong data-i18n="diagram_middleware"
+                          >Middleware</strong
+                        >
+                        <div class="architecture-tech">
+                          <span
+                            ><img
+                              src="img/stack/devicon/nodejs.svg"
+                              alt=""
+                            />Node.js</span
+                          ><span
+                            ><img
+                              class="architecture-tech__express"
+                              src="img/stack/devicon/express.svg"
+                              alt=""
+                            />Express</span
+                          >
+                        </div>
+                      </div>
+                      <span class="architecture-link"
+                        ><small data-i18n="diagram_rest_api">REST API</small
+                        ><svg
+                          class="diagram-connection__icon"
+                          viewBox="0 0 24 12"
+                          aria-hidden="true"
+                        >
+                          <path d="M1 6h20m-5-5 5 5-5 5" /></svg
+                      ></span>
+                      <div class="architecture-node architecture-node--crm">
+                        <span class="architecture-node__icon"
+                          ><svg viewBox="0 0 24 24">
+                            <rect x="3" y="4" width="18" height="16" rx="2" />
+                            <circle cx="9" cy="10" r="2" />
+                            <path
+                              d="M6 16c.6-2 5.4-2 6 0M15 9h3M15 13h3"
+                            /></svg></span
+                        ><strong>Kommo</strong><small>CRM</small>
+                      </div>
+                      <span
+                        class="architecture-redis-link"
+                        aria-hidden="true"
+                      ></span>
+                      <div class="architecture-redis">
+                        <img src="img/stack/devicon/redis.svg" alt="" /><span
+                          >Redis</span
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="project__body">
+                  <div class="project__heading">
+                    <h4 class="project__name" data-i18n="eformei_case_title">
+                      eFormei + Kommo Integration
+                    </h4>
+                    <span class="project__type" data-i18n="eformei_case_type"
+                      >Back-end and systems integration</span
+                    >
+                  </div>
+                  <p
+                    class="project__description"
+                    data-i18n="eformei_case_description"
+                  >
+                    Middleware development for data synchronization,
+                    asynchronous processing, record reconciliation, and
+                    automated CRM data updates.
+                  </p>
+                  <p class="project__tech">
+                    Node.js · Express · Redis · REST APIs · Webhooks
+                  </p>
+                </div>
+              </article>
+              <article class="project anim-reveal">
+                <div
+                  class="project__media integration-diagram integration-diagram--pipeline"
+                  role="img"
+                  aria-label="Web form, email, parser, and CRM lead creation"
+                  data-i18n-aria-label="lead_capture_diagram_alt"
+                >
+                  <div class="integration-diagram__topline" aria-hidden="true">
+                    <span data-i18n="diagram_lead_pipeline"
+                      >LEAD CAPTURE PIPELINE</span
+                    ><span class="integration-diagram__meta"><i></i> CRM</span>
+                  </div>
+                  <div class="integration-diagram__content">
+                    <div class="pipeline-flow" aria-hidden="true">
+                      <div class="pipeline-step">
+                        <span class="pipeline-step__icon"
+                          ><svg viewBox="0 0 24 24">
+                            <rect x="5" y="3.5" width="14" height="17" rx="2" />
+                            <path d="M8 8h8M8 12h8M8 16h5" /></svg></span
+                        ><strong data-i18n="diagram_form">Form</strong>
+                      </div>
+                      <span class="pipeline-link"
+                        ><svg
+                          class="diagram-connection__icon"
+                          viewBox="0 0 24 12"
+                          aria-hidden="true"
+                        >
+                          <path d="M1 6h20m-5-5 5 5-5 5" /></svg
+                      ></span>
+                      <div class="pipeline-step">
+                        <span class="pipeline-step__icon"
+                          ><svg viewBox="0 0 24 24">
+                            <rect x="3" y="5" width="18" height="14" rx="2" />
+                            <path d="m4 7 8 6 8-6" /></svg></span
+                        ><strong data-i18n="diagram_received_email"
+                          >Email received</strong
+                        >
+                      </div>
+                      <span class="pipeline-link"
+                        ><svg
+                          class="diagram-connection__icon"
+                          viewBox="0 0 24 12"
+                          aria-hidden="true"
+                        >
+                          <path d="M1 6h20m-5-5 5 5-5 5" /></svg
+                      ></span>
+                      <div class="pipeline-step pipeline-step--parser">
+                        <span class="pipeline-step__icon"
+                          ><svg viewBox="0 0 24 24">
+                            <path
+                              d="m8 5-4 7 4 7M16 5l4 7-4 7M14 4l-4 16"
+                            /></svg></span
+                        ><strong data-i18n="diagram_parser">Parser</strong
+                        ><small data-i18n="diagram_structured_data"
+                          >Structured data</small
+                        >
+                      </div>
+                      <span class="pipeline-link"
+                        ><svg
+                          class="diagram-connection__icon"
+                          viewBox="0 0 24 12"
+                          aria-hidden="true"
+                        >
+                          <path d="M1 6h20m-5-5 5 5-5 5" /></svg
+                      ></span>
+                      <div class="pipeline-step pipeline-step--result">
+                        <span class="pipeline-step__icon"
+                          ><svg viewBox="0 0 24 24">
+                            <rect x="3" y="4" width="18" height="16" rx="2" />
+                            <circle cx="9" cy="10" r="2" />
+                            <path
+                              d="M6 16c.6-2 5.4-2 6 0M15 9h3M15 13h3"
+                            /></svg></span
+                        ><strong>CRM</strong
+                        ><small class="pipeline-step__result"
+                          ><i></i
+                          ><span data-i18n="diagram_lead_created"
+                            >Lead created</span
+                          ></small
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="project__body">
+                  <div class="project__heading">
+                    <h4
+                      class="project__name"
+                      data-i18n="lead_capture_case_title"
+                    >
+                      Lead Capture Automation
+                    </h4>
+                    <span
+                      class="project__type"
+                      data-i18n="lead_capture_case_type"
+                      >Forms and CRM integration</span
+                    >
+                  </div>
+                  <p
+                    class="project__description"
+                    data-i18n="lead_capture_case_description"
+                  >
+                    Integration of web forms with a CRM through structured email
+                    processing, automating lead creation and business
+                    information entry.
+                  </p>
+                  <p class="project__tech">
+                    Kommo CRM · Email Parsing ·
+                    <span data-i18n="web_forms_tech">Web Forms</span>
+                  </p>
+                </div>
+              </article>
+              <article class="project anim-reveal">
+                <div
+                  class="project__media integration-diagram integration-diagram--support"
+                  role="img"
+                  aria-label="WhatsApp through Salesbot qualification to Kommo CRM and human support"
+                  data-i18n-aria-label="sales_support_diagram_alt"
+                >
+                  <div class="integration-diagram__topline" aria-hidden="true">
+                    <span data-i18n="diagram_sales_flow"
+                      >SALES SUPPORT FLOW</span
+                    ><span class="integration-diagram__meta"
+                      ><i></i> WhatsApp Business</span
+                    >
+                  </div>
+                  <div
+                    class="integration-diagram__content integration-diagram__content--support"
+                  >
+                    <div class="support-flow" aria-hidden="true">
+                      <div class="support-node support-node--whatsapp">
+                        <span class="support-node__icon"
+                          ><svg viewBox="0 0 24 24">
+                            <path
+                              d="M20 11.5a8.5 8.5 0 0 1-12.7 7.4L4 20l1.1-3.1A8.5 8.5 0 1 1 20 11.5Z"
+                            />
+                            <path
+                              d="M9 8.5c.4-.4 1-.3 1.2.2l.6 1.3c.2.4.1.7-.2 1l-.5.5c.6 1.1 1.4 1.8 2.5 2.4l.5-.6c.3-.3.7-.4 1-.2l1.2.6c.5.2.6.8.2 1.2-.5.6-1.1.8-1.8.7-2.6-.4-5.5-3.2-5.9-5.8-.1-.5.3-1 .7-1.3Z"
+                            /></svg></span
+                        ><strong>WhatsApp</strong>
+                      </div>
+                      <span class="support-link"
+                        ><svg
+                          class="diagram-connection__icon"
+                          viewBox="0 0 24 12"
+                          aria-hidden="true"
+                        >
+                          <path d="M1 6h20m-5-5 5 5-5 5" /></svg
+                      ></span>
+                      <div class="support-node support-node--bot">
+                        <span class="support-node__icon"
+                          ><svg viewBox="0 0 24 24">
+                            <path
+                              d="M12 3v3M9 3h6M5 9a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3Z"
+                            />
+                            <path d="M9 12h.01M15 12h.01M9 16h6" /></svg></span
+                        ><strong>Salesbot</strong
+                        ><small class="support-node__qualified"
+                          ><i></i
+                          ><span data-i18n="diagram_qualified"
+                            >Qualified</span
+                          ></small
+                        >
+                      </div>
+                      <span class="support-link"
+                        ><svg
+                          class="diagram-connection__icon"
+                          viewBox="0 0 24 12"
+                          aria-hidden="true"
+                        >
+                          <path d="M1 6h20m-5-5 5 5-5 5" /></svg
+                      ></span>
+                      <div class="support-node support-node--crm">
+                        <span class="support-node__icon"
+                          ><svg viewBox="0 0 24 24">
+                            <rect x="3" y="4" width="18" height="16" rx="2" />
+                            <circle cx="9" cy="10" r="2" />
+                            <path
+                              d="M6 16c.6-2 5.4-2 6 0M15 9h3M15 13h3"
+                            /></svg></span
+                        ><strong>Kommo</strong><small>CRM</small>
+                      </div>
+                    </div>
+                    <div class="support-handoff" aria-hidden="true">
+                      <svg
+                        class="diagram-connection__icon diagram-connection__icon--vertical"
+                        viewBox="0 0 12 24"
+                      >
+                        <path d="M6 1v20m-5-5 5 5 5-5" /></svg
+                      ><span class="support-handoff__person"
+                        ><svg viewBox="0 0 24 24">
+                          <circle cx="12" cy="8" r="3" />
+                          <path d="M5 20c.7-4 3-6 7-6s6.3 2 7 6" /></svg
+                        ><span data-i18n="diagram_human_support"
+                          >Human support</span
+                        ></span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="project__body">
+                  <div class="project__heading">
+                    <h4
+                      class="project__name"
+                      data-i18n="sales_support_case_title"
+                    >
+                      Sales Support Automation
+                    </h4>
+                    <span
+                      class="project__type"
+                      data-i18n="sales_support_case_type"
+                      >Chatbots and process automation</span
+                    >
+                  </div>
+                  <p
+                    class="project__description"
+                    data-i18n="sales_support_case_description"
+                  >
+                    Development of automated WhatsApp support workflows with
+                    data collection and validation, lead qualification, and
+                    handoff to human agents.
+                  </p>
+                  <p class="project__tech">
+                    Kommo CRM · Salesbot · WhatsApp Business
+                  </p>
+                </div>
+              </article>
+            </div>
+          </section>
         </div>
-        <ul class="stack-logos anim-reveal" aria-label="Technologies">
-          <li><i class="devicon-java-plain stack-logo" aria-label="Java"></i></li>
-          <li><i class="devicon-python-plain stack-logo" aria-label="Python"></i></li>
-          <li><i class="devicon-azuresqldatabase-plain stack-logo" aria-label="Azure SQL Database"></i></li>
-          <li><i class="devicon-html5-plain stack-logo" aria-label="HTML5"></i></li>
-          <li><i class="devicon-css3-plain stack-logo" aria-label="CSS3"></i></li>
-          <li><i class="devicon-javascript-plain stack-logo" aria-label="JavaScript"></i></li>
-          <li><i class="devicon-git-plain stack-logo" aria-label="Git"></i></li>
-          <li><i class="devicon-github-original stack-logo" aria-label="GitHub"></i></li>
-          <li><i class="devicon-react-original stack-logo" aria-label="React"></i></li>
-          <li><i class="devicon-nextjs-plain stack-logo" aria-label="Next.js"></i></li>
-          <li><i class="devicon-docker-plain stack-logo" aria-label="Docker"></i></li>
-          <li><i class="devicon-vscode-plain stack-logo" aria-label="VS Code"></i></li>
-          <li><i class="devicon-intellij-plain stack-logo" aria-label="IntelliJ IDEA"></i></li>
-          <li><i class="devicon-figma-plain stack-logo" aria-label="Figma"></i></li>
-        </ul>
-      </div>
-    </section>
+      </section>
 
-    <section id="contact" class="section section--contact" data-section>
-      <div class="contact__fx" aria-hidden="true">
-        <div class="contact__aurora"></div>
-        <div class="contact__rings"></div>
-      </div>
-      <div class="contact__inner contact__inner--center anim-reveal">
-        <h2 class="contact__title" data-i18n="sec_contact">Contact</h2>
-        <div class="contact__row">
-          <a class="contact__mail" href="mailto:marcelo.neto.leite@gmail.com" data-magnetic>
-            <span class="contact__mail-text">marcelo.neto.leite@gmail.com</span>
-            <span class="contact__mail-glow"></span>
-          </a>
-          <div class="contact__social" aria-label="Social profiles">
-            <a class="contact__icon-link" href="https://www.linkedin.com/in/marcelo-leite-de-andrade-neto/" target="_blank" rel="noopener noreferrer"
-              aria-label="LinkedIn" data-magnetic>
-              <svg class="contact__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <path fill="currentColor"
-                  d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-              </svg>
-            </a>
-            <a class="contact__icon-link" href="https://github.com/omarceloandradee" target="_blank" rel="noopener noreferrer"
-              aria-label="GitHub" data-magnetic>
-              <svg class="contact__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <path fill="currentColor"
-                  d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
-              </svg>
-            </a>
+      <section id="about" class="section section--about" data-section>
+        <div class="section__inner">
+          <div class="section__head section__head--center anim-reveal">
+            <h2 class="section__label">
+              <span class="accent" aria-hidden="true">/</span
+              ><span data-i18n="sec_about">About</span>
+            </h2>
+          </div>
+          <div class="about__layout about__layout--center">
+            <div class="about__visual anim-reveal">
+              <div class="about__ring" aria-hidden="true"></div>
+              <div class="about__card">
+                <img
+                  src="img/foto_marcelo.webp"
+                  srcset="
+                    img/foto_marcelo-800.webp  800w,
+                    img/foto_marcelo.webp     1172w
+                  "
+                  sizes="(max-width: 720px) calc(100vw - 2.5rem), 480px"
+                  alt="Portrait of Marcelo Andrade framed through the torso"
+                  data-i18n-alt="about_image_alt"
+                  class="about__image"
+                  width="1752"
+                  height="2336"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+            <div class="about__copy">
+              <p data-i18n="about_p1">
+                I am a Systems Analysis and Development student at Mackenzie
+                Presbyterian University, with practical experience in web
+                development, systems integration, and process automation.
+              </p>
+              <p data-i18n="about_p2">
+                My professional experience includes building digital solutions
+                for businesses, working with web applications, APIs, databases,
+                and CRM platforms.
+              </p>
+              <p data-i18n="about_p3">
+                In my personal projects, I also explore application
+                architecture, security, automated testing, version control, and
+                software deployment.
+              </p>
+              <p data-i18n="about_p4">
+                I am especially interested in software engineering, artificial
+                intelligence, and automation, and in building solutions that
+                connect technology with real business needs.
+              </p>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
-  </main>
+      </section>
 
-  <footer class="site-footer">&copy; Marcelo Andrade</footer>
+      <section id="stack" class="section section--stack" data-section>
+        <div class="section__inner">
+          <div class="section__head section__head--center anim-reveal">
+            <h2 id="stack-title" class="section__label">
+              <span class="accent" aria-hidden="true">/</span
+              ><span data-i18n="sec_stack">Technologies</span>
+            </h2>
+          </div>
+          <ul
+            class="stack-logos anim-reveal"
+            aria-label="Technologies"
+            data-i18n-aria-label="stack_aria_label"
+          >
+            <li data-tooltip="Python">
+              <span
+                class="stack-logo"
+                data-stack-icon="python"
+                role="img"
+                tabindex="0"
+                aria-label="Python"
+              ></span>
+            </li>
+            <li data-tooltip="JavaScript">
+              <span
+                class="stack-logo"
+                role="img"
+                tabindex="0"
+                aria-label="JavaScript"
+                data-stack-icon="javascript"
+              ></span>
+            </li>
+            <li data-tooltip="TypeScript">
+              <span
+                class="stack-logo"
+                role="img"
+                tabindex="0"
+                aria-label="TypeScript"
+                data-stack-icon="typescript"
+              ></span>
+            </li>
+            <li data-tooltip="Java" data-i18n-tooltip="stack_java_label">
+              <span
+                class="stack-logo"
+                role="img"
+                tabindex="0"
+                aria-label="Java"
+                data-i18n-aria-label="stack_java_label"
+                data-stack-icon="java"
+              ></span>
+            </li>
+            <li data-tooltip="PHP">
+              <span
+                class="stack-logo"
+                role="img"
+                tabindex="0"
+                aria-label="PHP"
+                data-stack-icon="php"
+              ></span>
+            </li>
+            <li data-tooltip="SQL">
+              <span
+                class="stack-logo"
+                role="img"
+                tabindex="0"
+                aria-label="SQL"
+                data-stack-icon="sql"
+              ></span>
+            </li>
+            <li data-tooltip="HTML5">
+              <span
+                class="stack-logo"
+                role="img"
+                tabindex="0"
+                aria-label="HTML5"
+                data-stack-icon="html5"
+              ></span>
+            </li>
+            <li data-tooltip="CSS3">
+              <span
+                class="stack-logo"
+                role="img"
+                tabindex="0"
+                aria-label="CSS3"
+                data-stack-icon="css3"
+              ></span>
+            </li>
+            <li data-tooltip="React">
+              <span
+                class="stack-logo"
+                role="img"
+                tabindex="0"
+                aria-label="React"
+                data-stack-icon="react"
+              ></span>
+            </li>
+            <li data-tooltip="Next.js">
+              <span
+                class="stack-logo"
+                role="img"
+                tabindex="0"
+                aria-label="Next.js"
+                data-stack-icon="nextjs"
+              ></span>
+            </li>
+            <li data-tooltip="Tailwind CSS">
+              <span
+                class="stack-logo"
+                role="img"
+                tabindex="0"
+                aria-label="Tailwind CSS"
+                data-stack-icon="tailwindcss"
+              ></span>
+            </li>
+            <li data-tooltip="Vite">
+              <span
+                class="stack-logo"
+                role="img"
+                tabindex="0"
+                aria-label="Vite"
+                data-stack-icon="vite"
+              ></span>
+            </li>
+            <li data-tooltip="Node.js">
+              <span
+                class="stack-logo"
+                role="img"
+                tabindex="0"
+                aria-label="Node.js"
+                data-stack-icon="nodejs"
+              ></span>
+            </li>
+            <li data-tooltip="Express">
+              <span
+                class="stack-logo"
+                role="img"
+                tabindex="0"
+                aria-label="Express"
+                data-stack-icon="express"
+              ></span>
+            </li>
+            <li data-tooltip="PostgreSQL">
+              <span
+                class="stack-logo"
+                role="img"
+                tabindex="0"
+                aria-label="PostgreSQL"
+                data-stack-icon="postgresql"
+              ></span>
+            </li>
+            <li data-tooltip="Supabase">
+              <span
+                class="stack-logo"
+                role="img"
+                tabindex="0"
+                aria-label="Supabase"
+                data-stack-icon="supabase"
+              ></span>
+            </li>
+            <li data-tooltip="MySQL">
+              <span
+                class="stack-logo"
+                role="img"
+                tabindex="0"
+                aria-label="MySQL"
+                data-stack-icon="mysql"
+              ></span>
+            </li>
+            <li data-tooltip="Redis">
+              <span
+                class="stack-logo"
+                role="img"
+                tabindex="0"
+                aria-label="Redis"
+                data-stack-icon="redis"
+              ></span>
+            </li>
+            <li data-tooltip="REST APIs">
+              <span
+                class="stack-logo"
+                role="img"
+                tabindex="0"
+                aria-label="REST APIs"
+                data-stack-icon="api"
+              ></span>
+            </li>
+            <li data-tooltip="Webhooks">
+              <span
+                class="stack-logo"
+                role="img"
+                tabindex="0"
+                aria-label="Webhooks"
+                data-stack-icon="webhook"
+              ></span>
+            </li>
+            <li data-tooltip="Telegram Bot API">
+              <span
+                class="stack-logo"
+                role="img"
+                tabindex="0"
+                aria-label="Telegram Bot API"
+                data-stack-icon="telegram"
+              ></span>
+            </li>
+            <li data-tooltip="n8n">
+              <span
+                class="stack-logo"
+                role="img"
+                tabindex="0"
+                aria-label="n8n"
+                data-stack-icon="n8n"
+              ></span>
+            </li>
+            <li data-tooltip="Playwright">
+              <span
+                class="stack-logo"
+                role="img"
+                tabindex="0"
+                aria-label="Playwright"
+                data-stack-icon="playwright"
+              ></span>
+            </li>
+            <li data-tooltip="Pytest">
+              <span
+                class="stack-logo"
+                role="img"
+                tabindex="0"
+                aria-label="Pytest"
+                data-stack-icon="pytest"
+              ></span>
+            </li>
+            <li data-tooltip="Git">
+              <span
+                class="stack-logo"
+                role="img"
+                tabindex="0"
+                aria-label="Git"
+                data-stack-icon="git"
+              ></span>
+            </li>
+            <li data-tooltip="GitHub">
+              <span
+                class="stack-logo"
+                role="img"
+                tabindex="0"
+                aria-label="GitHub"
+                data-stack-icon="github"
+              ></span>
+            </li>
+            <li data-tooltip="GitHub Actions">
+              <span
+                class="stack-logo"
+                role="img"
+                tabindex="0"
+                aria-label="GitHub Actions"
+                data-stack-icon="githubactions"
+              ></span>
+            </li>
+            <li data-tooltip="Docker">
+              <span
+                class="stack-logo"
+                role="img"
+                tabindex="0"
+                aria-label="Docker"
+                data-stack-icon="docker"
+              ></span>
+            </li>
+            <li data-tooltip="Vercel">
+              <span
+                class="stack-logo"
+                role="img"
+                tabindex="0"
+                aria-label="Vercel"
+                data-stack-icon="vercel"
+              ></span>
+            </li>
+            <li data-tooltip="Postman">
+              <span
+                class="stack-logo"
+                role="img"
+                tabindex="0"
+                aria-label="Postman"
+                data-stack-icon="postman"
+              ></span>
+            </li>
+            <li data-tooltip="VS Code">
+              <span
+                class="stack-logo"
+                role="img"
+                tabindex="0"
+                aria-label="VS Code"
+                data-stack-icon="vscode"
+              ></span>
+            </li>
+            <li data-tooltip="IntelliJ IDEA">
+              <span
+                class="stack-logo"
+                role="img"
+                tabindex="0"
+                aria-label="IntelliJ IDEA"
+                data-stack-icon="intellij"
+              ></span>
+            </li>
+            <li data-tooltip="Figma">
+              <span
+                class="stack-logo"
+                role="img"
+                tabindex="0"
+                aria-label="Figma"
+                data-stack-icon="figma"
+              ></span>
+            </li>
+          </ul>
+        </div>
+      </section>
 
-  <!-- Animation Libraries -->
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
+      <section id="contact" class="section section--contact" data-section>
+        <div class="contact__fx" aria-hidden="true">
+          <div class="contact__aurora"></div>
+          <div class="contact__rings"></div>
+        </div>
+        <div class="contact__inner contact__inner--center anim-reveal">
+          <h2 class="contact__title" data-i18n="sec_contact">Contact</h2>
+          <div class="contact__row">
+            <a class="contact__mail" href="mailto:marcelo.neto.leite@gmail.com"
+              ><span class="contact__mail-text"
+                >marcelo.neto.leite@gmail.com</span
+              ></a
+            >
+            <div class="contact__social" aria-label="Social profiles">
+              <a
+                class="contact__icon-link"
+                href="https://www.linkedin.com/in/marcelo-leite-de-andrade-neto/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                ><svg
+                  class="contact__icon"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    fill="currentColor"
+                    d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+                  /></svg></a
+              ><a
+                class="contact__icon-link"
+                href="https://github.com/omarceloandradee"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+                ><svg
+                  class="contact__icon"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    fill="currentColor"
+                    d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+                  /></svg
+              ></a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      &copy; <span id="year">2026</span> Marcelo Andrade
+    </footer>
 
-  <script src="main.js" defer></script>
-</body>
-
+    <script src="main.js" defer></script>
+  </body>
 </html>

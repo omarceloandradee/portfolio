@@ -1,520 +1,507 @@
-(function () {
-  // Initialize Lenis Smooth Scroll
-  let lenis;
-  if (typeof Lenis !== "undefined") {
-    lenis = new Lenis({ lerp: 0.08, smoothWheel: true });
-    function raf(time) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-    requestAnimationFrame(raf);
-  }
-
-  // Register GSAP ScrollTrigger
-  if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
-    gsap.registerPlugin(ScrollTrigger);
-    if (lenis) {
-      lenis.on('scroll', ScrollTrigger.update);
-      gsap.ticker.add((time) => {
-        lenis.raf(time * 1000);
-      });
-      gsap.ticker.lagSmoothing(0);
-    }
-  }
-
-  const header = document.querySelector(".site-header");
-  const headerHeight = () => (header ? header.offsetHeight : 0);
-
-  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-    const id = anchor.getAttribute("href");
-    if (!id || id === "#") return;
-    anchor.addEventListener("click", (e) => {
-      const target = document.querySelector(id);
-      if (!target) return;
-      e.preventDefault();
-      const top = target.getBoundingClientRect().top + window.scrollY - headerHeight() - 4;
-      if (typeof lenis !== "undefined" && lenis) {
-        lenis.scrollTo(target, { offset: -headerHeight() - 4 });
-      } else {
-        window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
-      }
-      const mobileNav = document.getElementById("mobileNav");
-      if (mobileNav && !mobileNav.hidden) {
-        mobileNav.hidden = true;
-        const burger = document.getElementById("navBurger");
-        if (burger) burger.setAttribute("aria-expanded", "false");
-      }
-    });
-  });
-
-  const burger = document.getElementById("navBurger");
-  const mobileNav = document.getElementById("mobileNav");
+(() => {
   const root = document.documentElement;
   const themeToggle = document.getElementById("themeToggle");
-  const themeToggleLabel = themeToggle
-    ? themeToggle.querySelector("[data-theme-label]")
-    : null;
-  const THEME_STORAGE_KEY = "portfolio-theme";
-  if (burger && mobileNav) {
-    burger.addEventListener("click", () => {
-      const open = mobileNav.hidden;
-      mobileNav.hidden = !open;
-      burger.setAttribute("aria-expanded", open ? "true" : "false");
-    });
-  }
+  const themeLabel = document.querySelector("[data-theme-label]");
+  const languageButtons = document.querySelectorAll("[data-lang]");
+  const textNodes = document.querySelectorAll("[data-i18n]");
+  const burger = document.getElementById("navBurger");
+  const mobileNav = document.getElementById("mobileNav");
+  const professionalSection = document.querySelector(".professional-projects");
+  const professionalCases = document.getElementById("professionalCases");
 
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
-    .matches;
-
-  /* GSAP Animations */
-  if (!reduceMotion && typeof gsap !== "undefined") {
-    // Hero Entrance Timeline
-    const tl = gsap.timeline();
-    
-    tl.fromTo(".logo", { y: -20, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.8, ease: "power3.out" })
-      .fromTo(".nav a", { y: -20, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.6, stagger: 0.08, ease: "power2.out" }, "-=0.6")
-      .fromTo(".hero__avatar", { scale: 0.8, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.8, ease: "back.out(1.5)" }, "-=0.4")
-      .fromTo(".hero__eyebrow", { y: 20, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.6, ease: "power3.out" }, "-=0.6")
-      .fromTo(".hero__line", { y: 40, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.8, ease: "power3.out" }, "-=0.4")
-      .fromTo(".hero__cta", { y: 20, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.6, ease: "power3.out" }, "-=0.4");
-
-    // Scroll Reveals
-    const revealEls = document.querySelectorAll(".anim-reveal");
-    revealEls.forEach((el) => {
-      gsap.fromTo(
-        el,
-        { y: 50, autoAlpha: 0 },
-        {
-          y: 0,
-          autoAlpha: 1,
-          duration: 0.8,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: el,
-            start: "top 85%",
-            toggleActions: "play none none none"
-          }
-        }
-      );
-    });
-
-    // Staggered lists (Projects, Stack)
-    gsap.utils.toArray('.projects-carousel .project').forEach(project => {
-      gsap.fromTo(project, 
-        { y: 60, autoAlpha: 0 },
-        { y: 0, autoAlpha: 1, duration: 0.8, ease: "power3.out", scrollTrigger: { trigger: project, start: "top 90%" } }
-      );
-    });
-    
-    gsap.utils.toArray('.stack-logos li').forEach((logo, i) => {
-      gsap.fromTo(logo, 
-        { y: 30, autoAlpha: 0, scale: 0.8 },
-        { y: 0, autoAlpha: 1, scale: 1, duration: 0.5, ease: "back.out(1.5)", scrollTrigger: { trigger: '.stack-logos', start: "top 85%" }, delay: i * 0.05 }
-      );
-    });
-
-    // Dynamic Background Shift on Projects Section
-    if (typeof ScrollTrigger !== "undefined") {
-      ScrollTrigger.create({
-        trigger: "#projects",
-        start: "top 50%",
-        end: "bottom 50%",
-        onEnter: () => document.body.classList.add("theme-indigo"),
-        onLeave: () => document.body.classList.remove("theme-indigo"),
-        onEnterBack: () => document.body.classList.add("theme-indigo"),
-        onLeaveBack: () => document.body.classList.remove("theme-indigo"),
-      });
-    }
-
-  } else {
-    document.querySelectorAll(".anim-reveal").forEach((el) => {
-      el.style.opacity = 1;
-      el.style.transform = "none";
-      el.classList.add("is-visible");
-    });
-  }
-
-  /* Nav active & Smart Header — scroll position */
-  const navLinks = document.querySelectorAll("[data-nav]");
-  const sections = document.querySelectorAll("[data-section]");
-  let navTick = false;
-  
-  function syncNav() {
-    if (navTick) return;
-    navTick = true;
-    requestAnimationFrame(() => {
-      navTick = false;
-      const currentScrollY = window.scrollY;
-      
-      // Smart Header Logic
-      if (header) {
-        if (currentScrollY <= 50) {
-          header.classList.remove("is-pill");
-        } else {
-          header.classList.add("is-pill");
-        }
-      }
-
-      // Section active states
-      const probe = currentScrollY + window.innerHeight * 0.35;
-      let current = sections[0];
-      for (const s of sections) {
-        if (s.offsetTop <= probe) current = s;
-      }
-      const id = current ? current.getAttribute("id") : "";
-      navLinks.forEach((a) => {
-        a.classList.toggle("is-active", a.getAttribute("href") === "#" + id);
-      });
-    });
-  }
-  if (navLinks.length && sections.length) {
-    window.addEventListener("scroll", syncNav, { passive: true });
-    window.addEventListener("resize", syncNav, { passive: true });
-    syncNav();
-  }
-
-  /* Hero ambient parallax (does not fight orb keyframes) */
-  const hero = document.querySelector(".hero");
-  const ambient = document.querySelector(".hero__ambient");
-  if (hero && ambient && !reduceMotion) {
-    hero.addEventListener(
-      "pointermove",
-      (e) => {
-        const r = hero.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width - 0.5;
-        const py = (e.clientY - r.top) / r.height - 0.5;
-        ambient.style.transform = `translate3d(${px * 18}px, ${py * 12}px, 0)`;
-      },
-      { passive: true }
-    );
-    hero.addEventListener(
-      "pointerleave",
-      () => {
-        ambient.style.transform = "";
-      },
-      { passive: true }
-    );
-  }
-
-  /* GSAP Magnetic */
-  const strength = 0.4;
-  function magnetic(el) {
-    el.addEventListener("pointermove", (e) => {
-      const r = el.getBoundingClientRect();
-      const dx = e.clientX - (r.left + r.width / 2);
-      const dy = e.clientY - (r.top + r.height / 2);
-      if (typeof gsap !== "undefined") {
-        gsap.to(el, { x: dx * strength, y: dy * strength, duration: 0.5, ease: "power3.out" });
-      } else {
-        el.style.transform = `translate3d(${dx * strength}px, ${dy * strength}px, 0)`;
-      }
-    });
-    el.addEventListener("pointerleave", () => {
-      if (typeof gsap !== "undefined") {
-        gsap.to(el, { x: 0, y: 0, duration: 0.7, ease: "elastic.out(1, 0.3)" });
-      } else {
-        el.style.transform = "";
-      }
-    });
-  }
-  document.querySelectorAll("[data-magnetic]").forEach((el) => {
-    if (!reduceMotion) magnetic(el);
-  });
-
-  /* Tilt */
-  function setupTilt(el) {
-    const max = 9;
-    el.addEventListener("pointerenter", () => el.classList.add("is-tilting"));
-    el.addEventListener("pointermove", (e) => {
-      const r = el.getBoundingClientRect();
-      const px = (e.clientX - r.left) / r.width - 0.5;
-      const py = (e.clientY - r.top) / r.height - 0.5;
-      el.style.transform = `perspective(900px) rotateY(${px * max}deg) rotateX(${-py * max}deg) scale3d(1.02, 1.02, 1)`;
-    });
-    el.addEventListener("pointerleave", () => {
-      el.classList.remove("is-tilting");
-      el.style.transform = "";
-    });
-  }
-  document.querySelectorAll("[data-tilt]").forEach((el) => {
-    if (!reduceMotion) setupTilt(el);
-  });
-
-  /* Count-up */
-  function easeOutExpo(t) {
-    return t >= 1 ? 1 : 1 - Math.pow(2, -10 * t);
-  }
-
-  const statNum = document.querySelector(".stat__num[data-count]");
-  if (statNum && !reduceMotion) {
-    const target = parseInt(statNum.getAttribute("data-count"), 10);
-    const statEl = statNum.closest(".stat");
-    const counterIo = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          counterIo.unobserve(entry.target);
-          const start = performance.now();
-          const dur = 1600;
-          function frame(now) {
-            const t = Math.min(1, (now - start) / dur);
-            const v = Math.round(easeOutExpo(t) * target);
-            statNum.textContent = String(v);
-            if (t < 1) requestAnimationFrame(frame);
-          }
-          requestAnimationFrame(frame);
-        });
-      },
-      { threshold: 0.4 }
-    );
-    if (statEl) counterIo.observe(statEl);
-  } else if (statNum) {
-    statNum.textContent = statNum.getAttribute("data-count") || "0";
-  }
-
-  /* Contact email spotlight */
-  const mail = document.querySelector(".contact__mail");
-  if (mail && !reduceMotion) {
-    mail.addEventListener(
-      "pointermove",
-      (e) => {
-        const r = mail.getBoundingClientRect();
-        const x = ((e.clientX - r.left) / r.width) * 100;
-        const y = ((e.clientY - r.top) / r.height) * 100;
-        mail.style.setProperty("--mx", x + "%");
-        mail.style.setProperty("--my", y + "%");
-      },
-      { passive: true }
-    );
-  }
-
-  /* Projects carousel */
-  const carouselRoot = document.querySelector("[data-carousel]");
-  const carouselTrack = document.getElementById("carouselTrack");
-  const carouselPrev = document.getElementById("carouselPrev");
-  const carouselNext = document.getElementById("carouselNext");
-  if (carouselRoot && carouselTrack && carouselPrev && carouselNext) {
-    const slides = carouselTrack.querySelectorAll(".carousel__slide");
-    let index = 0;
-
-    function visibleCount() {
-      return window.innerWidth < 600 ? 1 : 2;
-    }
-
-    function maxIndex() {
-      return Math.max(0, slides.length - visibleCount());
-    }
-
-    function slideStep() {
-      if (!slides.length) return 0;
-      const gapStr = getComputedStyle(carouselTrack).gap || "20px";
-      const gap = parseFloat(gapStr) || 20;
-      return slides[0].offsetWidth + gap;
-    }
-
-    function syncCarousel() {
-      const mx = maxIndex();
-      index = Math.min(Math.max(0, index), mx);
-      const step = slideStep();
-      carouselTrack.style.transform = `translate3d(-${index * step}px, 0, 0)`;
-      carouselPrev.disabled = index <= 0;
-      carouselNext.disabled = index >= mx;
-    }
-
-    carouselPrev.addEventListener("click", () => {
-      index = Math.max(0, index - 1);
-      syncCarousel();
-    });
-    carouselNext.addEventListener("click", () => {
-      index = Math.min(maxIndex(), index + 1);
-      syncCarousel();
-    });
-
-    let startX = 0;
-    let currentX = 0;
-    let isDragging = false;
-    
-    carouselTrack.addEventListener('touchstart', (e) => {
-      startX = e.touches[0].clientX;
-      currentX = startX;
-      isDragging = true;
-      carouselTrack.style.transition = 'none';
-    }, {passive: true});
-
-    carouselTrack.addEventListener('touchmove', (e) => {
-      if (!isDragging) return;
-      currentX = e.touches[0].clientX;
-      const diff = currentX - startX;
-      const step = slideStep();
-      const currentTranslate = -(index * step);
-      carouselTrack.style.transform = `translate3d(${currentTranslate + diff}px, 0, 0)`;
-    }, {passive: true});
-
-    carouselTrack.addEventListener('touchend', () => {
-      if (!isDragging) return;
-      isDragging = false;
-      carouselTrack.style.transition = ''; 
-      const diff = currentX - startX;
-      if (Math.abs(diff) > 40) { 
-        if (diff > 0) {
-          index = Math.max(0, index - 1);
-        } else {
-          index = Math.min(maxIndex(), index + 1);
-        }
-      }
-      syncCarousel();
-    });
-
-
-    window.addEventListener(
-      "resize",
-      () => {
-        requestAnimationFrame(syncCarousel);
-      },
-      { passive: true }
-    );
-
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(syncCarousel);
-    } else {
-      window.addEventListener("load", syncCarousel, { once: true });
-    }
-    requestAnimationFrame(syncCarousel);
-  }
-
-  /* Language Switcher */
-  const translations = {
+  const copy = {
     en: {
       nav_home: "Home",
       nav_projects: "Projects",
       nav_about: "About",
-      nav_stack: "Stack",
+      nav_stack: "Technologies",
       nav_contact: "Contact",
-      hero_eyebrow: "Hey, I&rsquo;m Marcelo Andrade",
-      hero_dev: "Developer",
-      hero_back: "Back-end",
-      hero_view: "View work",
+      hero_greeting: "Hi, I'm Marcelo Andrade.",
+      hero_title_start: "Software",
+      hero_title_accent: "Developer.",
+      hero_description:
+        "I build web applications, integrations, and automations to solve real-world business problems.",
+      hero_view: "View projects",
       hero_contact: "Contact",
-      hero_scroll: "Scroll",
       sec_projects: "Projects",
-      proj_1_meta: "SaaS · Dashboard · UX/UI",
-      proj_2_meta: "Bot · Telegram · Python",
-      proj_3_meta: "Accounting · Web · Premium",
-      proj_4_meta: "Beauty · Salon · Premium",
+      personal_projects: "Personal projects",
+      project_novelo_type: "Marketing reporting",
+      project_novelo_description:
+        "A platform for managing and publishing marketing reports.",
+      project_bot_type: "Telegram task management",
+      project_bot_description:
+        "Task management and automated reminders through Telegram.",
+      project_portfolio: "Personal portfolio",
+      project_portfolio_type: "Professional website",
+      project_portfolio_description:
+        "A website presenting my work, projects, and professional profile.",
+      project_code: "Source code",
+      project_demo: "Live demo",
+      project_telegram: "Open on Telegram",
+      professional_projects: "Professional projects",
+      professional_projects_context:
+        "Selected work delivered in professional contexts.",
+      visit_website: "Visit website",
+      kishima_type: "Full-stack development",
+      kishima_description:
+        "Multipage industrial website with a quote request system and form processing through a custom backend.",
+      kishima_visit: "Visit website - Kishima",
+      kishima_image_alt:
+        "Kishima industrial website featuring a large machine tool",
+      torino_type: "Corporate website",
+      torino_description:
+        "Commercial website with an equipment catalog, product filters, and integrated lead-generation forms.",
+      torino_visit: "Visit website - Torino EP",
+      torino_image_alt: "Torino EP equipment website featuring a forklift",
+      adbpro_type: "Industrial website",
+      adbpro_description:
+        "Multipage website presenting products by industrial segment and quote request forms.",
+      adbpro_visit: "Visit website - ADB PRO",
+      adbpro_image_alt:
+        "ADB PRO industrial website featuring an aerial view of its factory",
+      sylvania_type: "Commercial website",
+      sylvania_description:
+        "Professional lighting website with a product catalog and structured pages for SEO and commercial lead generation.",
+      sylvania_visit: "Visit website - Sylvania",
+      sylvania_image_alt:
+        "Sylvania lighting website featuring illuminated city buildings",
+      vieira_type: "Landing pages",
+      vieira_description:
+        "Lead-generation pages for public procurement services and BNDES consulting, with integrated forms.",
+      vieira_visit: "Visit website - Vieira Costa",
+      vieira_image_alt:
+        "Vieira Costa website for public procurement consulting featuring a judge's gavel",
+      dunas_type: "Landing page",
+      dunas_description:
+        "Landing page presenting a book, its author, and corporate talks, with an integrated contact form.",
+      dunas_visit: "Visit website - Movimento das Dunas",
+      dunas_image_alt:
+        "Movimento das Dunas book and corporate talks website over a desert landscape",
+      integration_cases_title: "Integrations & automation",
+      integration_cases_intro:
+        "Solutions developed for systems integration and business process automation.",
+      eformei_case_title: "eFormei + Kommo Integration",
+      eformei_case_type: "Back-end and systems integration",
+      eformei_case_description:
+        "Middleware development for data synchronization, asynchronous processing, record reconciliation, and automated CRM data updates.",
+      eformei_diagram_alt:
+        "Architecture: eFormei connects through Node.js and Express middleware to Kommo, with Redis connected below.",
+      diagram_middleware: "Middleware",
+      diagram_architecture: "SYSTEM ARCHITECTURE",
+      diagram_form_platform: "Web forms",
+      diagram_webhook: "Webhook",
+      diagram_rest_api: "REST API",
+      lead_capture_case_title: "Lead Capture Automation",
+      lead_capture_case_type: "Forms and CRM integration",
+      lead_capture_case_description:
+        "Integration of web forms with a CRM through structured email processing, automating lead creation and business information entry.",
+      lead_capture_diagram_alt:
+        "Web form, received email, parser processing, and lead creation in the CRM.",
+      diagram_lead_pipeline: "LEAD CAPTURE PIPELINE",
+      diagram_form: "Form",
+      diagram_received_email: "Email received",
+      diagram_parser: "Parser",
+      diagram_structured_data: "Structured data",
+      diagram_lead_created: "Lead created",
+      web_forms_tech: "Web Forms",
+      sales_support_case_title: "Sales Support Automation",
+      sales_support_case_type: "Chatbots and process automation",
+      sales_support_case_description:
+        "Development of automated WhatsApp support workflows with data collection and validation, lead qualification, and handoff to human agents.",
+      sales_support_diagram_alt:
+        "WhatsApp through Salesbot qualification to Kommo CRM, then handoff to human support.",
+      diagram_sales_flow: "SALES SUPPORT FLOW",
+      diagram_qualified: "Qualified",
+      diagram_human_support: "Human support",
+      novelo_demo_label: "Open the Novelo demo",
+      novelo_image_alt:
+        "Novelo sign-in screen with its report dashboard illustration",
+      task_reminder_image_alt:
+        "Blue and green Task Reminder logo with a clock and check mark",
+      portfolio_image_alt:
+        "Screenshot of the portfolio hero with Marcelo's portrait, software developer heading, and project and contact buttons",
+      hero_image_alt:
+        "Portrait of Marcelo Andrade showing his face and shoulders",
+      about_image_alt: "Portrait of Marcelo Andrade framed through the torso",
       sec_about: "About",
-      about_text: "Hello, I am Marcelo, an Analysis and Systems Development student at Mackenzie, currently in my third semester.<br><br>I have focused my evolution on Back-end development, seeking to truly understand how systems work behind the scenes: logic, structure, and everything that supports a well-built application.<br><br>I have also been exploring the front-end, which helps me see development more completely and build better thought-out projects.<br><br>I am at the beginning of my journey, but with a clear vision: to constantly evolve, learn practically, and turn knowledge into increasingly solid projects.",
-      sec_stack: "Stack",
+      about_p1:
+        "I am in my final semester of Systems Analysis and Development at Mackenzie Presbyterian University, with hands-on experience in web development, systems integration, and process automation.",
+      about_p2:
+        "My professional experience includes building digital solutions for businesses, working with web applications, APIs, databases, and CRM platforms.",
+      about_p3:
+        "In my personal projects, I also explore application architecture, security, automated testing, version control, and software deployment.",
+      about_p4:
+        "I am especially interested in software engineering, artificial intelligence, and automation, and in building solutions that connect technology with real business needs.",
+      sec_stack: "Technologies",
+      stack_aria_label: "Technologies",
+      stack_java_label: "Java",
       sec_contact: "Contact",
       theme_light: "Light",
       theme_dark: "Dark",
       theme_toggle_to_light: "Switch to light mode",
-      theme_toggle_to_dark: "Switch to dark mode"
+      theme_toggle_to_dark: "Switch to dark mode",
+      document_title: "Marcelo Andrade — Software Developer",
+      document_description:
+        "Marcelo Andrade is a software developer building web applications, integrations, and automations for real-world business problems.",
+      menu_open: "Open navigation",
+      menu_close: "Close navigation",
+      nav_label: "Primary navigation",
+      mobile_nav_label: "Mobile navigation",
     },
     pt: {
       nav_home: "Início",
       nav_projects: "Projetos",
       nav_about: "Sobre",
-      nav_stack: "Stack",
+      nav_stack: "Tecnologias",
       nav_contact: "Contato",
-      hero_eyebrow: "Olá, sou o Marcelo Andrade",
-      hero_dev: "Desenvolvedor",
-      hero_back: "Back-end",
+      hero_greeting: "Olá, eu sou Marcelo Andrade.",
+      hero_title_start: "Desenvolvedor de",
+      hero_title_accent: "software.",
+      hero_description:
+        "Desenvolvo aplicações web, integrações e automações para resolver problemas reais de negócio.",
       hero_view: "Ver projetos",
       hero_contact: "Contato",
-      hero_scroll: "Rolar",
       sec_projects: "Projetos",
-      proj_1_meta: "SaaS · Dashboard · UX/UI",
-      proj_2_meta: "Bot · Telegram · Python",
-      proj_3_meta: "Contabilidade · Web · Premium",
-      proj_4_meta: "Beleza · Salão · Premium",
-      sec_about: "Sobre",
-      about_text: "Olá, eu sou o Marcelo, estudante de Análise e Desenvolvimento de Sistemas na Mackenzie, atualmente no terceiro semestre.<br><br>Tenho focado minha evolução no Back-end, buscando entender de verdade como os sistemas funcionam por trás: lógica, estrutura e tudo que sustenta uma aplicação bem construída.<br><br>Também venho explorando o front-end, o que me ajuda a enxergar o desenvolvimento de forma mais completa e construir projetos mais bem pensados.<br><br>Estou no começo da jornada, mas com uma visão clara: evoluir constantemente, aprender na prática e transformar conhecimento em projetos cada vez mais sólidos.",
-      sec_stack: "Stack",
+      personal_projects: "Projetos autorais",
+      project_novelo_type: "Relatórios de marketing",
+      project_novelo_description:
+        "Plataforma para gestão e publicação de relatórios de marketing.",
+      project_bot_type: "Gestão de tarefas via Telegram",
+      project_bot_description:
+        "Gerenciamento de tarefas e lembretes automatizados pelo Telegram.",
+      project_portfolio: "Portfólio pessoal",
+      project_portfolio_type: "Website profissional",
+      project_portfolio_description:
+        "Site de apresentação profissional e dos meus projetos.",
+      project_code: "Código-fonte",
+      project_demo: "Demonstração",
+      project_telegram: "Abrir no Telegram",
+      professional_projects: "Projetos profissionais",
+      professional_projects_context:
+        "Trabalhos selecionados realizados no contexto profissional.",
+      visit_website: "Visitar site",
+      integration_cases_title: "Integra\u00e7\u00f5es e automa\u00e7\u00f5es",
+      integration_cases_intro:
+        "Solu\u00e7\u00f5es desenvolvidas para integra\u00e7\u00e3o de sistemas e automa\u00e7\u00e3o de processos empresariais.",
+      eformei_case_title: "Integra\u00e7\u00e3o eFormei + Kommo",
+      eformei_case_type: "Back-end e integra\u00e7\u00e3o de sistemas",
+      eformei_case_description:
+        "Desenvolvimento de middleware para sincroniza\u00e7\u00e3o, processamento ass\u00edncrono, reconcilia\u00e7\u00e3o de registros e atualiza\u00e7\u00e3o automatizada de informa\u00e7\u00f5es no CRM.",
+      eformei_diagram_alt:
+        "Arquitetura: eFormei conectado ao Kommo por middleware em Node.js e Express, com Redis conectado abaixo.",
+      diagram_middleware: "Middleware",
+      diagram_architecture: "ARQUITETURA DO SISTEMA",
+      diagram_form_platform: "Formul\u00e1rios web",
+      diagram_webhook: "Webhook",
+      diagram_rest_api: "API REST",
+      lead_capture_case_title:
+        "Automa\u00e7\u00e3o de capta\u00e7\u00e3o de leads",
+      lead_capture_case_type: "Integra\u00e7\u00e3o de formul\u00e1rios e CRM",
+      lead_capture_case_description:
+        "Integra\u00e7\u00e3o de formul\u00e1rios web com o CRM por meio de processamento estruturado de e-mails, automatizando a cria\u00e7\u00e3o de leads e o preenchimento de informa\u00e7\u00f5es comerciais.",
+      lead_capture_diagram_alt:
+        "Formul\u00e1rio web, recebimento de e-mail, processamento pelo parser e cria\u00e7\u00e3o do lead no CRM.",
+      diagram_lead_pipeline: "FLUXO DE CAPTA\u00c7\u00c3O",
+      diagram_form: "Formul\u00e1rio",
+      diagram_received_email: "E-mail recebido",
+      diagram_parser: "Parser",
+      diagram_structured_data: "Dados estruturados",
+      diagram_lead_created: "Lead criado",
+      web_forms_tech: "Formul\u00e1rios web",
+      sales_support_case_title: "Automa\u00e7\u00e3o de atendimento comercial",
+      sales_support_case_type: "Chatbots e automa\u00e7\u00e3o de processos",
+      sales_support_case_description:
+        "Desenvolvimento de fluxos automatizados de atendimento pelo WhatsApp, com coleta e valida\u00e7\u00e3o de informa\u00e7\u00f5es, qualifica\u00e7\u00e3o de contatos e encaminhamento ao atendimento humano.",
+      sales_support_diagram_alt:
+        "WhatsApp pelo Salesbot para qualifica\u00e7\u00e3o, Kommo CRM e encaminhamento ao atendimento humano.",
+      diagram_sales_flow: "FLUXO DE ATENDIMENTO",
+      diagram_qualified: "Qualificado",
+      diagram_human_support: "Atendimento humano",
+      kishima_type: "Desenvolvimento full-stack",
+      kishima_description:
+        "Site industrial multipáginas com sistema de solicitação de orçamentos e processamento de formulários em backend próprio.",
+      kishima_visit: "Visitar site - Kishima",
+      kishima_image_alt:
+        "Site industrial da Kishima com imagem de uma máquina-ferramenta de grande porte",
+      torino_type: "Website institucional",
+      torino_description:
+        "Site comercial com catálogo de equipamentos, filtros de produtos e formulários integrados para captação de contatos.",
+      torino_visit: "Visitar site - Torino EP",
+      torino_image_alt:
+        "Site de equipamentos Torino EP com imagem de uma empilhadeira",
+      adbpro_type: "Website industrial",
+      adbpro_description:
+        "Site multipáginas com apresentação de produtos por segmento industrial e formulários de solicitação de orçamentos.",
+      adbpro_visit: "Visitar site - ADB PRO",
+      adbpro_image_alt:
+        "Site industrial da ADB PRO com vista aérea de sua fábrica",
+      sylvania_type: "Website comercial",
+      sylvania_description:
+        "Site de iluminação profissional com catálogo de produtos e páginas estruturadas para SEO e captação comercial.",
+      sylvania_visit: "Visitar site - Sylvania",
+      sylvania_image_alt:
+        "Site da Sylvania sobre iluminação com imagem de edifícios urbanos iluminados",
+      vieira_type: "Landing pages",
+      vieira_description:
+        "Páginas de captação comercial para serviços de licitações públicas e consultoria BNDES, com formulários integrados.",
+      vieira_visit: "Visitar site - Vieira Costa",
+      vieira_image_alt:
+        "Site da Vieira Costa para consultoria em licitações públicas com imagem de um martelo de juiz",
+      dunas_type: "Landing page",
+      dunas_description:
+        "Página de apresentação de livro, autora e palestras corporativas, com formulário de contato integrado.",
+      dunas_visit: "Visitar site - Movimento das Dunas",
+      dunas_image_alt:
+        "Site Movimento das Dunas sobre livro e palestras corporativas com paisagem de dunas",
+      novelo_demo_label: "Abrir a demonstração do Novelo",
+      novelo_image_alt:
+        "Tela de acesso do Novelo com uma ilustração do painel de relatórios",
+      task_reminder_image_alt:
+        "Logotipo azul e verde do Task Reminder com um relógio e uma marca de conclusão",
+      portfolio_image_alt:
+        "Captura da hero do portfólio com o retrato de Marcelo, título de desenvolvedor de software e botões de projetos e contato",
+      hero_image_alt:
+        "Retrato de Marcelo Andrade com enquadramento do rosto e dos ombros",
+      about_image_alt:
+        "Retrato de Marcelo Andrade com enquadramento até o tronco",
+      sec_about: "Sobre mim",
+      about_p1:
+        "Estou no último semestre de Análise e Desenvolvimento de Sistemas na Universidade Presbiteriana Mackenzie, com experiência prática em desenvolvimento web, integração de sistemas e automação de processos.",
+      about_p2:
+        "Minha trajetória profissional envolve a criação de soluções digitais para empresas, trabalhando com aplicações web, APIs, bancos de dados e plataformas de CRM.",
+      about_p3:
+        "Nos meus projetos autorais, também exploro arquitetura de aplicações, segurança, testes automatizados, versionamento e implantação de software.",
+      about_p4:
+        "Tenho interesse especial em engenharia de software, inteligência artificial e automação, buscando desenvolver soluções que conectem tecnologia às necessidades reais dos negócios.",
+      sec_stack: "Tecnologias",
+      stack_aria_label: "Tecnologias",
+      stack_java_label: "Java",
       sec_contact: "Contato",
       theme_light: "Claro",
       theme_dark: "Escuro",
-      theme_toggle_to_light: "Mudar para modo claro",
-      theme_toggle_to_dark: "Mudar para modo escuro"
-    }
+      theme_toggle_to_light: "Mudar para tema claro",
+      theme_toggle_to_dark: "Mudar para tema escuro",
+      document_title: "Marcelo Andrade — Desenvolvedor de software",
+      document_description:
+        "Marcelo Andrade é desenvolvedor de software e cria aplicações web, integrações e automações para resolver problemas reais de negócio.",
+      menu_open: "Abrir navegação",
+      menu_close: "Fechar navegação",
+      nav_label: "Navegação principal",
+      mobile_nav_label: "Navegação móvel",
+    },
   };
 
-  const langBtns = document.querySelectorAll(".lang-btn");
-  const i18nElements = document.querySelectorAll("[data-i18n]");
-  let currentLanguage =
-    document.querySelector(".lang-btn.active")?.getAttribute("data-lang") || "en";
+  let language =
+    document.querySelector(".lang-btn.active")?.dataset.lang || "en";
+  try {
+    const savedLanguage = localStorage.getItem("portfolio-language");
+    if (copy[savedLanguage]) language = savedLanguage;
+  } catch (_) {}
 
-  function currentTheme() {
-    return root.getAttribute("data-theme") === "light" ? "light" : "dark";
-  }
-
-  function syncThemeToggle() {
-    if (!themeToggle) return;
-    const theme = currentTheme();
-    const nextTheme = theme === "light" ? "dark" : "light";
-    const langPack = translations[currentLanguage] || translations.en;
-
-    if (themeToggleLabel) {
-      themeToggleLabel.textContent =
-        nextTheme === "light" ? langPack.theme_light : langPack.theme_dark;
-    }
-
-    themeToggle.setAttribute(
+  function syncTheme() {
+    const light = root.dataset.theme === "light";
+    const next = light ? "dark" : "light";
+    const t = copy[language];
+    themeToggle?.setAttribute(
       "aria-label",
-      nextTheme === "light"
-        ? langPack.theme_toggle_to_light
-        : langPack.theme_toggle_to_dark
+      next === "light" ? t.theme_toggle_to_light : t.theme_toggle_to_dark,
     );
-    themeToggle.setAttribute("aria-pressed", theme === "light" ? "true" : "false");
+    themeToggle?.setAttribute("aria-pressed", String(light));
+    if (themeLabel)
+      themeLabel.textContent = next === "light" ? t.theme_light : t.theme_dark;
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", light ? "#f3f7fb" : "#131315");
   }
 
-  function applyTheme(theme) {
-    const nextTheme = theme === "light" ? "light" : "dark";
-    root.setAttribute("data-theme", nextTheme);
-
+  function applyLanguage(nextLanguage) {
+    if (!copy[nextLanguage]) return;
+    language = nextLanguage;
     try {
-      localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
-    } catch (error) {
-      // Ignore storage errors and keep the selected theme in memory.
-    }
-
-    syncThemeToggle();
+      localStorage.setItem("portfolio-language", language);
+    } catch (_) {}
+    root.lang = language === "pt" ? "pt-BR" : "en";
+    const skipLink = document.querySelector(".skip-link");
+    if (skipLink)
+      skipLink.textContent =
+        language === "pt" ? "Pular para o conte\u00fado" : "Skip to content";
+    const shareImageAlt =
+      language === "pt"
+        ? "Retrato de Marcelo Andrade na apresenta\u00e7\u00e3o do portf\u00f3lio profissional"
+        : "Portrait of Marcelo Andrade on his professional portfolio";
+    document
+      .querySelector('meta[property="og:image:alt"]')
+      ?.setAttribute("content", shareImageAlt);
+    document
+      .querySelector('meta[name="twitter:image:alt"]')
+      ?.setAttribute("content", shareImageAlt);
+    document.title = copy[language].document_title;
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute("content", copy[language].document_description);
+    document
+      .querySelector('meta[property="og:title"]')
+      ?.setAttribute("content", copy[language].document_title);
+    document
+      .querySelector('meta[property="og:description"]')
+      ?.setAttribute("content", copy[language].document_description);
+    document
+      .querySelector('meta[name="twitter:title"]')
+      ?.setAttribute("content", copy[language].document_title);
+    document
+      .querySelector('meta[name="twitter:description"]')
+      ?.setAttribute("content", copy[language].document_description);
+    document
+      .querySelector('meta[property="og:locale"]')
+      ?.setAttribute("content", language === "pt" ? "pt_BR" : "en_US");
+    textNodes.forEach((node) => {
+      const value = copy[language][node.dataset.i18n];
+      if (value) node.textContent = value;
+    });
+    document.querySelectorAll("[data-i18n-aria-label]").forEach((node) => {
+      const value = copy[language][node.dataset.i18nAriaLabel];
+      if (value) node.setAttribute("aria-label", value);
+    });
+    document.querySelectorAll("[data-i18n-tooltip]").forEach((node) => {
+      const value = copy[language][node.dataset.i18nTooltip];
+      if (value) node.dataset.tooltip = value;
+    });
+    document.querySelectorAll("[data-i18n-alt]").forEach((node) => {
+      const value = copy[language][node.dataset.i18nAlt];
+      if (value) node.setAttribute("alt", value);
+    });
+    languageButtons.forEach((button) => {
+      const active = button.dataset.lang === language;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+    const navLabel = language === "pt" ? copy.pt.nav_label : copy.en.nav_label;
+    document.querySelector(".nav")?.setAttribute("aria-label", navLabel);
+    mobileNav?.setAttribute(
+      "aria-label",
+      language === "pt" ? copy.pt.mobile_nav_label : copy.en.mobile_nav_label,
+    );
+    burger?.setAttribute(
+      "aria-label",
+      mobileNav?.hidden ? copy[language].menu_open : copy[language].menu_close,
+    );
+    syncTheme();
   }
 
-  function applyLanguage(lang) {
-    if (!translations[lang]) return;
+  languageButtons.forEach((button) =>
+    button.addEventListener("click", () => applyLanguage(button.dataset.lang)),
+  );
+  themeToggle?.addEventListener("click", () => {
+    root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
+    try {
+      localStorage.setItem("portfolio-theme", root.dataset.theme);
+    } catch (_) {}
+    syncTheme();
+  });
 
-    currentLanguage = lang;
-    root.setAttribute("lang", lang);
-
-    langBtns.forEach((btn) => {
-      btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
-    });
-
-    i18nElements.forEach((el) => {
-      const key = el.getAttribute("data-i18n");
-      if (translations[lang][key]) {
-        el.innerHTML = translations[lang][key];
-      }
-    });
-
-    syncThemeToggle();
+  function closeMenu(restoreFocus = false) {
+    if (!mobileNav || !burger) return;
+    mobileNav.hidden = true;
+    burger.setAttribute("aria-expanded", "false");
+    burger.setAttribute("aria-label", copy[language].menu_open);
+    if (restoreFocus) burger.focus({ preventScroll: true });
   }
 
-  if (langBtns.length) {
-    langBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const lang = btn.getAttribute("data-lang");
-        applyLanguage(lang);
+  burger?.addEventListener("click", () => {
+    if (!mobileNav) return;
+    const opening = mobileNav.hidden;
+    mobileNav.hidden = !opening;
+    burger.setAttribute("aria-expanded", String(opening));
+    burger.setAttribute(
+      "aria-label",
+      opening ? copy[language].menu_close : copy[language].menu_open,
+    );
+  });
+  mobileNav
+    ?.querySelectorAll("a")
+    .forEach((link) => link.addEventListener("click", () => closeMenu(true)));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && mobileNav && !mobileNav.hidden)
+      closeMenu(true);
+  });
+
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener("click", (event) => {
+      const target = document.querySelector(link.getAttribute("href"));
+      if (!target) return;
+      event.preventDefault();
+      if (link.classList.contains("skip-link"))
+        target.focus({ preventScroll: true });
+      const headerHeight =
+        document.querySelector(".site-header")?.offsetHeight || 0;
+      const top =
+        target.getBoundingClientRect().top + window.scrollY - headerHeight - 16;
+      window.scrollTo({
+        top: Math.max(0, top),
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "auto"
+          : "smooth",
+      });
+      history.replaceState(null, "", link.getAttribute("href"));
+    });
+  });
+
+  const header = document.querySelector(".site-header");
+  const navLinks = document.querySelectorAll("[data-nav]");
+  const sections = [...document.querySelectorAll("[data-section]")];
+  let scrollQueued = false;
+  function updateNavigation() {
+    if (scrollQueued) return;
+    scrollQueued = true;
+    requestAnimationFrame(() => {
+      scrollQueued = false;
+      const y = window.scrollY;
+      header?.classList.toggle("is-pill", y > 50);
+      const probe = y + window.innerHeight * 0.35;
+      let current = sections[0];
+      sections.forEach((section) => {
+        if (section.offsetTop <= probe) current = section;
+      });
+      navLinks.forEach((link) => {
+        if (link.getAttribute("href") === `#${current?.id}`)
+          link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
       });
     });
   }
+  window.addEventListener("scroll", updateNavigation, { passive: true });
+  window.addEventListener("resize", updateNavigation, { passive: true });
+  updateNavigation();
 
-  if (themeToggle) {
-    themeToggle.addEventListener("click", () => {
-      applyTheme(currentTheme() === "light" ? "dark" : "light");
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+  const revealItems = document.querySelectorAll(".anim-reveal");
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    revealItems.forEach((item) => item.classList.add("is-visible"));
+  } else {
+    revealItems.forEach((item) => item.classList.add("is-ready"));
+    const observer = new IntersectionObserver(
+      (entries, currentObserver) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          currentObserver.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -24px 0px" },
+    );
+    revealItems.forEach((item) => {
+      item.classList.add("is-ready");
+      observer.observe(item);
     });
   }
 
-  applyLanguage(currentLanguage);
-  syncThemeToggle();
+  document.getElementById("year").textContent = String(
+    new Date().getFullYear(),
+  );
+  if (professionalSection && professionalCases) {
+    professionalSection.hidden = professionalCases.childElementCount === 0;
+  }
+  applyLanguage(language);
 })();
