@@ -9,7 +9,7 @@ This inventory describes what a public clone would contain if the current workin
 - `img/foto_marcelo-hero.webp` and its `-240`/`-480` responsive variants: portrait crop used by the home-page hero.
 - `img/foto_marcelo.webp` and its `-400`/`-800` responsive variants: photograph used in the About section.
 
-These are personal photographs and are intentionally used by the portfolio. The social card `img/og-portfolio.jpg` is a capture of the portfolio hero and also includes the portrait.
+These are personal photographs and are intentionally used by the portfolio. The social card `img/og-portfolio.jpg` is a capture of the portfolio hero and also includes the portrait. The owner has approved retaining and publishing these photographs.
 
 ### Personal project and portfolio captures
 
@@ -27,7 +27,7 @@ The six supplied captures and their responsive derivatives are displayed as prof
 - `img/vieira-costa-cover.webp`
 - `img/movimento-das-dunas-cover.webp`
 
-Each has `-400` and `-800` WebP variants. These are screenshots of third-party business websites. Their inclusion does not imply ownership of those brands or source code. Confirm that public display of each capture is permitted before publishing the repository.
+Each has `-400` and `-800` WebP variants. These are screenshots of third-party business websites. Their inclusion does not imply ownership of those brands or source code. The owner has approved retaining and publishing these professional project captures.
 
 ### Other current assets and source files
 
@@ -45,12 +45,11 @@ A public clone would retain the existing source snapshots and these historical i
 
 In particular, the earlier personal photograph remains retrievable from the existing history. Removing it from historical commits would require rewriting history, which this work does not do.
 
-The existing commit metadata also contains author email addresses that are not GitHub `noreply` aliases. The values are intentionally not repeated here. They will remain in the current history unless a separate, explicitly authorized history rewrite is performed.
+The existing commit metadata also contains author email addresses that are not GitHub `noreply` aliases. The values are intentionally not repeated here. The owner reviewed and approved preserving the existing Git history and its metadata. No history rewrite is planned.
 
-## Release review items
+## Owner review decisions
 
-- Confirm public-display permission for the six professional-site screenshots.
-- Confirm that the historical photograph and other removed historical assets may remain retrievable.
-- Review existing commit author metadata before making the repository public.
-- Choose a repository-wide license before adding a root `LICENSE`; none is selected by this change.
+- The owner approved preserving existing Git history and its metadata, including historical image paths and commit author metadata.
+- The owner approved retaining personal photographs and professional project captures in the current working tree.
+- The repository remains without a project-wide reuse license. No root `LICENSE` is selected; third-party asset and font licenses remain preserved with their assets.
 - The repository-local Git identity uses the GitHub `noreply` alias confirmed by the account owner. The global Git identity is unchanged.
