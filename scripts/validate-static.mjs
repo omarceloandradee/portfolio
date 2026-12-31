@@ -87,6 +87,29 @@ assert(
   ),
   "Sitemap namespace is invalid.",
 );
+for (const [label, pattern] of [
+  ["HTML language", /<html\b[^>]*\blang="en"/i],
+  ["page title", /<title>[^<]+<\/title>/i],
+  ["meta description", /<meta\b[^>]*name="description"[^>]*content="[^"]+"/i],
+  [
+    "canonical URL",
+    /<link\b[^>]*rel="canonical"[^>]*href="https:\/\/marceloandrade\.vercel\.app\//i,
+  ],
+  [
+    "Open Graph URL",
+    /<meta\b[^>]*property="og:url"[^>]*content="https:\/\/marceloandrade\.vercel\.app\//i,
+  ],
+  [
+    "Open Graph image",
+    /<meta\b[^>]*property="og:image"[^>]*content="https:\/\/marceloandrade\.vercel\.app\/img\/og-portfolio\.jpg"/i,
+  ],
+  [
+    "Twitter card",
+    /<meta\b[^>]*name="twitter:card"[^>]*content="summary_large_image"/i,
+  ],
+]) {
+  assert(pattern.test(html), `${label} metadata is missing or invalid.`);
+}
 assert(
   sitemap.includes("<loc>https://marceloandrade.vercel.app/</loc>"),
   "Canonical homepage is missing from the sitemap.",
