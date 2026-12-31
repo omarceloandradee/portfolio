@@ -2456,19 +2456,19 @@ html {
   transform: none;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 760px) {
+  .project-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 761px) and (max-width: 900px) {
   .project-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 760px) {
-  .integration-cases__grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@media (min-width: 761px) and (max-width: 1199px) {
+@media (min-width: 901px) and (max-width: 1199px) {
   .integration-cases__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -2522,10 +2522,6 @@ html {
 }
 
 @media (max-width: 400px) {
-  .project-grid {
-    grid-template-columns: 1fr;
-  }
-
   .integration-diagram {
     padding: 0.58rem;
   }
